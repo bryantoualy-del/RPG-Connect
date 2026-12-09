@@ -18,11 +18,11 @@ export function tacticalState(value){
  }
  if(value.characterId==='kobe'&&Array.isArray(value.inspirations)){
   s.inspirations=value.inspirations.slice(-20).filter(e=>e&&typeof e.id==='string'&&/^[\w-]{1,64}$/.test(e.id)&&
-   ['rufus','kentaro'].includes(e.target)&&typeof e.room==='string'&&/^[\w-]{6,32}$/.test(e.room)&&
+   ['rufus','kentaro','wonq'].includes(e.target)&&typeof e.room==='string'&&/^[\w-]{6,32}$/.test(e.room)&&
    Number.isSafeInteger(e.expiresAt)&&e.expiresAt>Date.now()&&e.expiresAt<=Date.now()+610000)
    .map(e=>pick(e,['id','room','target','expiresAt']));
  }
- if(['rufus','kentaro'].includes(value.characterId)&&typeof value.usedInspiration==='string'&&/^[\w-]{1,64}$/.test(value.usedInspiration)){
+ if(['rufus','kentaro','wonq'].includes(value.characterId)&&typeof value.usedInspiration==='string'&&/^[\w-]{1,64}$/.test(value.usedInspiration)){
   s.usedInspiration=value.usedInspiration;
  }
  s.turn=pick(value.turn,['action','bonus','reaction']);return s;
