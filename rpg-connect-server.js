@@ -9,7 +9,10 @@ const coreCapabilities=protocol.capabilities.filter(c=>!['table-free-v5','collec
 const characters=new Set(['kentaro','samoth','brackmard','rufus','nans','zephyr','kobe','wonq','foof-houn']);
 const key=process.env.RPG_CONNECT_GM_KEY;
 if(!key||key.length<24)throw Error('RPG_CONNECT_GM_KEY doit contenir au moins 24 caractères aléatoires.');
-const origins=(process.env.RPG_CONNECT_ORIGINS||'').split(',').map(x=>x.trim()).filter(Boolean);
+const origins = [process.env.RPG_CONNECT_ORIGINS, process.env.RPG_CONNECT_ADDITIONAL_ORIGINS]
+  .flatMap(value => (value || '').split(','))
+  .map(origin => origin.trim())
+  .filter(Boolean);
 const port=Number(process.env.PORT||3000),rooms=new Map();
 const random=(bytes=18)=>randomBytes(bytes).toString('base64url');
 const equal=(a,b)=>{const x=Buffer.from(String(a||'')),y=Buffer.from(String(b||''));return x.length===y.length&&timingSafeEqual(x,y)};

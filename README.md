@@ -13,6 +13,7 @@ Le serveur canonique est `rpg-connect-server.js` à la racine de ce dépôt. Il 
 - Render : Docker, branche `main`, contexte `.`, Dockerfile `./Dockerfile`, région Frankfurt.
 - `RPG_CONNECT_GM_KEY` : secret aléatoire de 24 caractères minimum, configuré sur Render uniquement.
 - `RPG_CONNECT_ORIGINS` : origines clientes autorisées, séparées par des virgules.
+- `RPG_CONNECT_ADDITIONAL_ORIGINS` : origines clientes exactes à ajouter à la liste existante, séparées par des virgules.
 - `PORT` : fourni par Render.
 
 Une nouvelle instance a ses propres salles, invitations et clé MJ. Les salles et files restent en mémoire et disparaissent au redémarrage. Les changements d’Encounter ne doivent plus déployer ce service.
