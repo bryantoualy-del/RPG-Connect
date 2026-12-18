@@ -1,6 +1,6 @@
-# RPG Connect — GAME_STANDARDS V1.0
+# RPG Connect — GAME_STANDARDS V1.0.1
 
-**Date :** 18 décembre 2026 · **Statut :** référentiel de reverse-engineering ; prescriptions cibles à valider avant implémentation.
+**Date :** 18 décembre 2026 · **Statut :** référentiel de reverse-engineering ; révision v1.0.1 avec arbitrages A2 et A4 validés, sans changement de règles.
 
 ## 0. Contrat de lecture
 
@@ -8,6 +8,7 @@
 - **[D] Divergence** : comportements différents ; ne pas corriger dans cette mission documentaire.
 - **[C] Cible** : recommandation de convergence, **pas** un comportement déjà implémenté.
 - **[A] Arbitrage** : décision du propriétaire requise avant changement de règle.
+- **[DÉCISION A4]** Bryan a validé le 18/12/2026 la conservation de toutes les variantes actuelles des règles de sorts et du coût des actions. Cette décision prime sur toute suggestion [C] de généralisation comportementale : mutualiser l'interface et les mécanismes techniques, conserver les règles, préconditions, instant d'engagement, annulations, consommations et recharges natifs. Une divergence documentée n'est ni une règle universelle ni une autorisation de corriger un bug ; soumettre toute modification de comportement à un nouvel arbitrage explicite.
 - « Référence » désigne la meilleure base locale pour une mécanique, pas un modèle à recopier en bloc. Les numéros de ligne se rapportent aux versions ci-dessous.
 
 | Application | Commit de référence (main) |
@@ -30,6 +31,8 @@
 | Pilot20 | [9f650529f4a8](https://github.com/bryantoualy-del/Pilot20/tree/9f650529f4a8f219072ad263e15f5b0ccff92256) |
 
 ## 1. Deux modes, deux responsabilités : invariant numéro 1
+
+[DÉCISION A2] Table Libre prioritaire pour les futurs Companions ; maintenir Guidé pour les anciens profils qui le supportent. Le support Guidé n'est pas imposé aux nouveaux profils. Préserver la séparation des autorités et le fonctionnement local.
 
 [V] Encounter initie les modes `table-free` (par défaut) et `guided` (`rpg-connect-mj.js:3,837`). Le bus V5 applique réellement cette séparation dans `RPG-Connect/rpg-table-policy.js:1–50`, `rpg-connect-server.js:60,69`. Ne pas confondre historique des contrats guidés et contrat actif.
 
@@ -87,15 +90,15 @@ const capability = {
 
 [V] Samoth `companion.js:110–112,136–138` transaction mutante avec snapshot. Brack `index.html:493–504` et Igor `igor.js:206–248` dépensent attaque/réaction (et Igor une javeline lancée) avant confirmation de touche.
 
-[C] Garde d'exécution obligatoire : actor capable, tour valide (sauf réaction licite), coût disponible, cibles admissibles, préconditions spécifiques, absence d'opération incompatible en attente. Interdire double clic/deuxième résolution ; conserver les dés obtenus. Distinction : prévisualisation annulable sans coût ; engagement de jeu réalisé non remboursé en cas de raté, JdS réussi ou immunité ; refus technique avant engagement sans coût ; annulation d'une action engagée seulement par correction explicite journalisée. Ne pas permettre la relance opportuniste d'un jet connu. Aucune animation ne décide ni ne retarde le coût.
+[C] Garde d'exécution cible (respecter A4 : aucune modification des conditions, annulations et coûts natifs sans arbitrage) : actor capable, tour valide (sauf réaction licite), coût disponible, cibles admissibles, préconditions spécifiques, absence d'opération incompatible en attente. Interdire double clic/deuxième résolution ; conserver les dés obtenus. Distinction : prévisualisation annulable sans coût ; engagement de jeu réalisé non remboursé en cas de raté, JdS réussi ou immunité ; refus technique avant engagement sans coût ; annulation d'une action engagée seulement par correction explicite journalisée. Ne pas permettre la relance opportuniste d'un jet connu. Aucune animation ne décide ni ne retarde le coût.
 
-[A] Fixer le moment de l'engagement des attaques (jet validé versus verdict) et s'il est permis d'annuler un jet visible. Aujourd'hui Foof et Kobe divergent. Choisir la transaction de Kobe comme référence d'idempotence, le pending de Foof comme exemple de reprise, et interdire un reroll indu à l'adaptation.
+[DÉCISION A4] Conserver le moment natif de l'engagement des attaques et les annulations actuellement autorisées par chaque profil (Foof et Kobe divergent). Utiliser la transaction Kobe comme référence technique d'idempotence et le pending Foof comme exemple de reprise, sans déplacer le débit ni modifier l'annulation. Toute correction de comportement nécessite un nouvel arbitrage.
 
 ### 2.3 Sort en action bonus/réaction
 
 [V] Kobe `src/kobe/spells.js:31–62,164–175` : après un sort bonus, seulement un sort de niveau 0 à durée d'incantation immédiate en action ; si un sort de niveau en action est déjà lancé, bloque sort bonus. `combat.js:30–42,67–68` même garde Majesté / Injonction. Samoth `companion.js:136–138` : exception maison explicite `house-l1` pour métamagie Accéléré appliquée à un sort N1, dans les deux ordres ; coûts Quick 2 SP, Twin niveau ou 1, Heighten 3, Empower 1. Foof `dist/moteur.js:111–116` vérifie préparation, slot, concentration, économie, mais n'a pas les drapeaux `bonusSpell/leveledAction`. Cette absence n'est pas une règle maison.
 
-[A] Règle de campagne : édition 2014 attestée pour catalogue Kobe, exception Samoth N1 attestée dans code uniquement, pas pour tout l'écosystème. Valider édition et portée de l'exception avant de la généraliser. Réaction hors tour autorisée si déclencheur et ressource valides ; Foof `economyReason` le prévoit explicitement ; le modèle générique de dépense Kobe l'autorise (`engine.js:50–61`) mais `spellAvailability` exige phase active.
+[DÉCISION A4] Conserver les règles de sorts existantes par profil : édition 2014 attestée pour catalogue Kobe, exception Samoth N1 attestée dans code uniquement, absence de garde équivalente Foof. Ne pas généraliser l'exception Samoth ni introduire une garde Foof sans décision spécifique ; l'édition de campagne globale n'est pas arbitrée. Réaction hors tour autorisée si déclencheur et ressource valides ; Foof `economyReason` le prévoit explicitement ; le modèle générique de dépense Kobe l'autorise (`engine.js:50–61`) mais `spellAvailability` exige phase active.
 
 ## 3. Début et fin de tour
 
@@ -208,7 +211,7 @@ const networkSavePayload = {
 - `RPG-Connect/rpg-table-policy.js:10–18` Bénédiction publiée par Zéphyr concentration vraie, id/room, 1–10 tours, 1–5 targets distinctes ; `Zephyr/index.html:375–385,573–575` sélection de bénéficiaires, instance/room.
 - `rpg-table-policy.js:19–27` Inspirations de Kobe (expiry réelle jusqu'à 610000 ms, seuls `rufus,kentaro,wonq` autorisés), bénéficiaire `usedInspiration` id. Kobe `combat.js:55–65` consomme 1 inspiration en bonus, un d10 non cumulable, 10 min. Wonq `rpg-connect.js:52–61` publie marqueur utilisé. Ce n'est pas généralisé aux autres Companions.
 
-[C] Toutes ressources entières (sauf cas de charge explicitement non entière), min0/max configuré, origine règle/objet, recharge par déclencheur et coût transactionnel. Disponibilité calculée, pas de coût prélevé au visuel. Pas de transfert automatique du dé d'inspiration à un nouveau personnage sans modifier des deux côtés la whitelist et tests. Limiter info publique à celle consentie/négociée.
+[C] Toutes ressources entières (sauf cas de charge explicitement non entière ou variante native documentée), min0/max configuré, origine règle/objet, recharge par déclencheur et coût transactionnel. Disponibilité calculée, pas de coût prélevé au visuel. Pas de transfert automatique du dé d'inspiration à un nouveau personnage sans modifier des deux côtés la whitelist et tests. Limiter info publique à celle consentie/négociée.
 
 ## 9. Repos, reset et exceptions propres aux personnages
 
@@ -228,7 +231,7 @@ const networkSavePayload = {
 
 [D] Repos court : Kobe réinitialise certaines ressources/recharge Khar-Vek, Samoth ne fait que confirmer repos (HD distincts), Rufus coupe concentration, Brack réinitialise combat et temp conservés, Igor HD intégrés. Les durées et recharges d'objets ne sont pas interchangeables. « Nouveau combat » réinitialise les marqueurs de tour, **pas** les ressources à recharge repos. Réinitialisation totale de sauvegarde exige confirmation distincte.
 
-[C] Définir table de recharge par capacité `short-rest,long-rest,dawn,turn-start,manual,once-per-target`. Vérifier cumul de recharges, ressources épuisées, max PV modifié, effets/opérations en attente, et nature des HD. En Guidé, repos avec PV autoritatifs doit être négocié avant mutation. Tous repos sont des transactions explicites ; ne pas présumer que « reset combat » est une règle D&D.
+[C] Documenter sans modifier les recharges natives (A4) via une table par capacité `short-rest,long-rest,dawn,turn-start,manual,once-per-target`. Vérifier cumul de recharges, ressources épuisées, max PV modifié, effets/opérations en attente, et nature des HD. En Guidé, repos avec PV autoritatifs doit être négocié avant mutation. Tous repos sont des transactions explicites ; ne pas présumer que « reset combat » est une règle D&D.
 
 [A] « Repos = aube » Khar-Vek est codé, à confirmer comme exception locale uniquement. Repos court Rufus terminant automatiquement concentration et Samoth max PV fixé à78 lors du repos long : préciser s'il s'agit de choix validés ou limites. Ne pas modifier sans fiche/règle validée.
 
@@ -268,4 +271,4 @@ Tous les tests ci-dessous sont **cibles** ; exécuter sur nouvelle version, avec
 
 ## 13. Décisions et maintenance
 
-Les règles de campagne doivent être validées par Bryan, pas déduites d'un bouton ni d'une limitation du code. Les points ouverts (§2,3,4,6,7,9) constituent le backlog de décision. En cas d'évolution, mettre à jour ce document et les contrats/protocoles et scénarios concernés dans la même PR ; citer commit, fichier, fonction, test exécuté et règle justificative, marquer ce qui demeure non testé. Les invariants d'autorité, d'idempotence et de non-régression priment sur la facilité de copier un personnage de référence.
+Les règles de campagne doivent être validées par Bryan, pas déduites d'un bouton ni d'une limitation du code. A2 et A4 sont validés dans [ECOSYSTEM](ECOSYSTEM.md). Les autres points ouverts (§3,4,6,7,9) restent des questions de mise en œuvre ; aucune modification des variantes existantes ne doit être déduite des cibles. En cas d'évolution, mettre à jour ce document et les contrats/protocoles et scénarios concernés dans la même PR ; citer commit, fichier, fonction, test exécuté et règle justificative, marquer ce qui demeure non testé. Les invariants d'autorité, d'idempotence et de non-régression priment sur la facilité de copier un personnage de référence.

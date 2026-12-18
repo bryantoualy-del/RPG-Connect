@@ -1,6 +1,6 @@
-# RPG Connect — Ecosystem Standards v1.0
+# RPG Connect — Ecosystem Standards v1.0.1
 
-**Date :** 18 décembre 2026  
+**Date de l’audit :** 18 décembre 2026 · **Révision documentaire :** 18 décembre 2026 (v1.0.1, arbitrages de Bryan)  
 **Statut :** référentiel d'audit statique, base de convergence ; aucune modification d'application.  
 **Responsabilité :** Orchestrator + Software Architect.  
 **Documents liés :** [PROTOCOL](PROTOCOL.md) · [GAME_STANDARDS](GAME_STANDARDS.md) · [UI_STANDARDS](UI_STANDARDS.md) · [QA_CHECKLIST](QA_CHECKLIST.md).
@@ -10,7 +10,8 @@
 - **OBS** = comportement/code effectivement présent au commit audité ; ne vaut pas preuve en production.
 - **VAR** = variante, exception ou dérive vérifiée.
 - **CIBLE** = recommandation à mettre en œuvre dans une mission distincte ; pas une description du contrat actuellement déployé.
-- **ARBITRAGE** = décision fonctionnelle/technique à obtenir de Bryan.
+- **DÉCISION VALIDÉE** = arbitrage explicite de Bryan applicable à la cible ; ne constitue pas une preuve d’implémentation.
+- **ARBITRAGE OUVERT** = décision fonctionnelle/technique encore à obtenir. Privilégier les décisions validées ci-dessous si une ancienne proposition CIBLE diverge.
 - Un nouveau développement lit d'abord les documents, puis vérifie HEAD des dépôts concernés et les fichiers cités. Si le code a changé, consigner le diff et faire évoluer le référentiel dans la même PR que la future évolution.
 - Ne pas prendre le design premium comme preuve de complétude réseau, ni le numéro d'une query string CSS/JS comme numéro du protocole.
 
@@ -116,7 +117,7 @@ Comparaison **exacte des SHA Git de blobs** entre Brackmard, Samoth, Igor, Kenta
 
 Cette dérive explique pourquoi copier un Companion entier n'établit pas à lui seul un standard. Les 3 architectures dédiées Table Libre (Kobe/Foof/Wonq) ne consomment pas directement `CompanionAPI`, ont contrats de rejeu distincts et ne peuvent être substituées à un client guidé par simple changement de nom.
 
-### Architecture cible — à approuver, pas implémentée
+### Architecture cible — trajectoire validée, modules non implémentés
 
 ```text
 @rpg/protocol   : types JSON + policy V5 + fixtures + tests de round-trip
@@ -124,7 +125,7 @@ Cette dérive explique pourquoi copier un Companion entier n'établit pas à lui
 @rpg/transport  : WebSocket, invitation, idempotence, projection, session cursor
 @rpg/ui         : turnbar, ciblage, dés, carte résultat, feedback, tokens sémantiques
 character/*     : fiche, capacités, règles spéciales, palette, assets, FX
-Encounter       : adaptation MJ, participants, tour, autorité guidée si maintenue
+Encounter       : adaptation MJ, participants, tour, autorité guidée maintenue pour les profils existants
 RPG-Connect     : routage/politique, pas logique D&D
 ```
 
@@ -133,42 +134,51 @@ CIBLE : privilégier modules vanilla JS ES testables sans DOM, façades pour anc
 
 ## Registre d'arbitrage et feuille de route (Orchestrateur)
 
-Ce registre est une **proposition**, pas un mandat d'implémentation ni un changement du protocole actuel. Les identifiants restent stables pour les revues ultérieures. Évaluer séparément les branches de production et le code du dépôt avant migration.
+Les six décisions A1–A6 ci-dessous sont **validées par Bryan le 18 décembre 2026**. Le classement et les lots restent des propositions d’exécution ; cette révision documentaire ne modifie aucun comportement ni contrat réseau. Les identifiants restent stables pour les revues ultérieures. Évaluer séparément les branches de production et le code du dépôt avant migration.
 
 | Rang / ID | Priorité d'impact | Chantier | Sortie mesurable et dépendances |
 |---|---|---|---|
 | 1 — C01 | P0 intégration Igor | Aligner les listes d'identifiants du bus, de l'interface MJ et du profil Igor ; vérifier invitations, roster et reconnexion | Un client Igor identifié sans collision, invitation unique ; régression des neuf identités actuelles. Décision A1. |
 | 2 — C02 | P1 risque d'architecture | Éliminer l'ambiguïté entre le serveur principal et le serveur ancien embarqué dans Encounter | Inventorier les déploiements, un contrat serveur de référence, test de capacités/compatibilité au démarrage ; aucune suppression avant inventaire. |
 | 3 — C03 | P1 intégrité | Formaliser un modèle d'autorité par mode, et les transitions Table Libre/Guidé/local | Tests de bout en bout : aucune fuite du journal/ressources en Table Libre, aucune double application en Guidé ; décision A2. |
-| 4 — C04 | P1 intégrité | Idempotence durable, révisions/epochs, reprise après coupure et redémarrage | Scénarios retransmission, ACK perdu, ordre inversé, changement d'epoch, crash du bus, conflit ; politique de rétention approuvée (A3). Décider entre rejeu idempotent Wonq et livraison incertaine sans renvoi Kobe/Foof. |
-| 5 — C05 | P1 règles | Alignement des transitions action/bonus/réaction et du moment de débit ; adapter les sémantiques inversées | Tests des réservations, annulation et refus ; conserver les attaques multiples / Fougue ; arbitrage A4. |
+| 4 — C04 | P1 intégrité | Idempotence durable, révisions/epochs, reprise après coupure et redémarrage | Scénarios retransmission, ACK perdu, ordre inversé, changement d'epoch, crash du bus, conflit ; étude de persistance minimale A3, rétention à soumettre avant implémentation. Décider entre rejeu idempotent Wonq et livraison incertaine sans renvoi Kobe/Foof. |
+| 5 — C05 | P1 règles | Alignement des interfaces action/bonus/réaction ; adapter les sémantiques inversées sans modifier les règles ni le moment de débit propre à chaque profil | Tests des réservations, annulation et refus ; conserver toutes les variantes actuelles, y compris attaques multiples / Fougue et coûts ; décision A4. |
 | 6 — C06 | P1 jeu/UX | Converger sur un parcours attaque/sauvegarde mono et multicible, une carte résultat, un message de dégâts | Scénarios reproductibles avec cibles identiques, succès/échec mixte, absorbé/critique ; aucune modale redondante, tests comptés. |
 | 7 — C07 | P1 maintenabilité | Kit de modules partagés versionné et migration par lots | Commencer par modules à empreinte identique (dés, multiciblage, session, tour, corrections), interfaces et fixtures avant forks du client réseau ; pas d'import CDN flottant. |
-| 8 — C08 | P1 sécurité de livraison | Portes QA communes indépendantes du personnage | Suite contrat + règles + navigateur locale, tests de deux modes, preuve par SHA ; bloquer P0/P1 non résolus, distinguer non testé. |
-| 9 — C09 | P2 cohérence visuelle | Tokens sémantiques et composants tablette harmonisés ; conserver thèmes | Vérification CSS calculée sur les thèmes prioritaires, réaction arbitrée (A5), layouts réels 1180×820 et S7 FE, pas de scroll parasite. |
-| 10 — C10 | P2 performance/pérennité | Contrat FX non bloquants, accessibilité et budgets de rendu ; évaluer Pilot20 comme moteur générique | Mesures instrumentées sur tablette et stress de combat ; actifs communs dédupliqués, fallback clavier/animation réduite, évaluation A6. |
+| 8 — C08 | P1 sécurité de livraison | Portes QA communes indépendantes du personnage | Suite contrat + règles + navigateur locale, tests des modes supportés (Table Libre prioritaire, Guidé maintenu pour les anciens compatibles), preuve par SHA ; bloquer P0/P1 non résolus, distinguer non testé. |
+| 9 — C09 | P2 cohérence visuelle | Tokens sémantiques et composants tablette harmonisés ; conserver thèmes | Vérification CSS calculée sur les thèmes prioritaires, réaction magenta `#E879F9` validée (A5), layouts réels 1180×820 et S7 FE, pas de scroll parasite. |
+| 10 — C10 | P2 performance/pérennité | Contrat FX non bloquants, accessibilité et budgets de rendu ; évaluer des briques compatibles de Pilot20 si utile, sans refonte | Mesures instrumentées sur tablette et stress de combat ; actifs communs dédupliqués, fallback clavier/animation réduite ; respecter A6. |
 
-### Décisions à obtenir du propriétaire
+### Décisions validées — 18 décembre 2026
 
-- **A1** : intégrer Igor au périmètre connecté (et confirmer son identifiant canonique) ? Les anciens profils Tuskhan/Silas/Pik restent-ils autonomes ou font-ils partie du périmètre de migration ?
-- **A2** : le mode Guidé doit-il rester supporté à parité par tous les nouveaux Companions, ou les nouveaux clients sont-ils Table Libre d'abord ? Ne pas déduire une autorité de dégâts/soins à distance en Table Libre. Décider si la santé ennemie marquée publique doit être visible au joueur (Kobe la masque).
-- **A3** : quelles garanties de persistance du bus après redémarrage (durée, données autorisées, récupération manuelle), et quelles limites de rétention des transactions ? Pas de conservation du journal privé en Table Libre par défaut. Choisir retransmission identique après ACK perdu ou confirmation manuelle si livraison incertaine.
-- **A4** : quelle édition/règle maison régit les sorts avec action bonus et les exceptions de classe ; le coût est-il engagé au lancement ou à la validation ? Décrire les exceptions séparément et préserver la mécanique martiale.
-- **A5** : réaction magenta `#E879F9` (socle majoritaire) ou violet `#B58AFF` (Kobe/Foof) ? L'état indisponible ne doit jamais être confondu avec le thème.
-- **A6** : trajectoire du socle : modules partagés versionnés (convergence incrémentale recommandée), ou convergence ultérieure vers le moteur générique Pilot20 si démontré compatible ? Ne pas remplacer un Companion validé par le moteur générique sans recette.
+| ID | Décision validée par Bryan | Application opérationnelle |
+|---|---|---|
+| A1 | Igor puis les Companions actifs | Igor d'abord ; migrer ensuite les profils effectivement actifs, par lots. Tuskhan/Silas/Pik ne sont pas inclus d'office. Confirmer l'identifiant canonique d'Igor et la liste des actifs avant exécution. |
+| A2 | Table Libre prioritaire ; Guidé maintenu pour les anciens | Tout nouveau Companion doit d'abord satisfaire Table Libre. Guidé n'est pas obligatoire pour les nouveaux ; préserver le mode Guidé des profils qui le supportent déjà et sa compatibilité MJ. Aucun changement de mode ou d'autorité implicite. |
+| A3 | Étudier une persistance minimale des données tactiques | Étude de faisabilité et de confidentialité pour la reprise après redémarrage du bus ; aucune persistance ni garantie de restauration n'est encore décidée. Respecter les projections V5, exclure journaux privés, inventaires et ressources privées. |
+| A4 | Conserver toutes les variantes actuelles des règles de sorts et du coût des actions | Mutualiser interfaces, types, rendu, transports et fonctions réellement équivalentes ; préserver règles maison, exceptions, moment de consommation, remboursements et recharges propres à chaque profil. Ne pas aligner une règle de jeu sur un autre Companion sans nouvel arbitrage explicite. |
+| A5 | Réaction magenta `#E879F9` (socle majoritaire) | Token fonctionnel de référence des futures évolutions ; migration progressive de Kobe/Foof et autres divergences, sans recoloration lors de cette révision. |
+| A6 | Modules communs versionnés, migration progressive | Extraction incrémentale, adaptateurs de compatibilité et versions épinglées ; pas de refonte globale autour de Pilot20. Les briques de Pilot20 peuvent être évaluées séparément sans remplacement automatique. |
+
+### Détails restant ouverts (non arbitrés)
+
+- A1 : identifiant canonique d'Igor et liste effective des Companions actifs.
+- A2 : visibilité côté joueur de la santé ennemie marquée publique ; ne pas changer le comportement en attendant.
+- A3 : périmètre exact des données tactiques persistées, durée/rétention, sécurité, restauration/expiration des salles et invitations, conflits d'epoch/révision, et stratégie de rejeu après ACK perdu. Étudier puis soumettre au propriétaire avant implémentation.
+- A4 : toute modification individuelle des règles existantes, y compris qualification d'une divergence comme bug ou règle maison, requiert validation séparée ; les risques techniques restent documentés.
 
 ### Lots proposés
 
 1. **V1.0 documentaire** : uniquement les cinq fichiers de ce référentiel, revus par QA ; aucune migration.
-2. **V1.1 contrat** : C01–C04 ; fixtures de protocole et test matrice bus/MJ/client, compatibilité maintenue et rollback par version. Valider A1–A3.
-3. **V1.2 gameplay** : C05–C06 ; adaptateurs et tests aux limites sur Kobe, Samoth et Brackmard (piliers), puis Foof, Igor et autres ; mesure des parcours. Valider A4.
-4. **V1.3 socle UI et QA** : C07–C09 ; extraire composants stables, publication versionnée, migrer un profil témoin de chaque famille, contrôler la DA puis étendre. Valider A5.
-5. **V1.4 performance** : C10 ; mesure appareils physiques, stress prolongé et choix éventuel d'une migration Pilot20. Valider A6.
+2. **V1.1 contrat** : C01–C04 ; fixtures de protocole et test matrice bus/MJ/client, compatibilité maintenue et rollback par version. Appliquer A1–A3 ; présenter les conclusions de l’étude de persistance et les choix techniques encore ouverts avant implémentation.
+3. **V1.2 gameplay** : C05–C06 ; adaptateurs et tests aux limites sur Igor puis les Companions actifs ; Kobe, Samoth et Brackmard restent références de comparaison. Préserver les variantes et la phase de débit (A4), mesurer les parcours.
+4. **V1.3 socle UI et QA** : C07–C09 ; extraire composants stables, publication versionnée, migrer progressivement Igor puis les profils actifs compatibles, contrôler la DA et le magenta de réaction (A5), puis étendre.
+5. **V1.4 performance** : C10 ; mesure appareils physiques, stress prolongé et extraction incrémentale selon A6 ; aucune refonte Pilot20 planifiée.
 
 Chaque lot produit un rapport de diff, la matrice des versions compatibles, l'état PASS/FAIL/NON TESTÉ, la procédure de rollback et la revue QA. Ne pas imposer une migration synchronisée de tous les dépôts si les contrats restent compatibles.
 
 ### Maintenance documentaire
 
 - Dans toute mission suivante, lire les cinq fichiers de `RPG-Connect/docs` à HEAD, puis comparer les commits sources à la table de référence. Une divergence ultérieure déclenche un amendement de standard, jamais une supposition de conformité.
-- **Vérifié** = comportement lu dans le code ou testé, avec référence ; **cible** = recommandation à mettre en œuvre après décision ; **inconnu** = preuve insuffisante. Une évolution fonctionnelle nécessite version, justification, impact, recette et compatibilité.
+- **Vérifié** = comportement lu dans le code ou testé, avec référence ; **cible** = recommandation à mettre en œuvre après décision ; **décision validée** = arbitrage approuvé, non preuve de déploiement ; **inconnu** = preuve insuffisante. Une évolution fonctionnelle nécessite version, justification, impact, recette et compatibilité.
 - Modifier ces cinq documents par commit documentaire séparé lorsque les conventions changent. Ne pas rétroactivement écraser une preuve liée à une ancienne version.

@@ -1,6 +1,6 @@
-# RPG Connect — UI Standards V1.0
+# RPG Connect — UI Standards V1.0.1
 
-**Révision :** 2026-12-18 · **Statut :** référentiel d'audit et cible de convergence, non migration.  
+**Révision :** 2026-12-18 (v1.0.1, arbitrage A5 validé) · **Statut :** référentiel d'audit et cible de convergence, non migration.  
 **Portée :** Companion tablette paysage (iPad Air 5), Encounter tablette MJ (Samsung S7 FE).  
 Voir aussi [ECOSYSTEM](ECOSYSTEM.md), [GAME_STANDARDS](GAME_STANDARDS.md), [PROTOCOL](PROTOCOL.md), [QA_CHECKLIST](QA_CHECKLIST.md).
 
@@ -30,7 +30,7 @@ Le déclenchement observé dans `Brackmard/rpg-group-view.js` (`glow(node,cost,o
 
 **ÉCART** : dans Kobe, `index.html` charge `src/ui/play-surface.css` après `rpg-table-view.css` : les sélecteurs `.app #cc-turnbar-standard [data-rpg-economy-glow=...]` plus spécifiques changent réellement le violet en `#B58AFF`, et imposent bord, outline 2 px, fond teinté et ombre. Foof (`dist/observatoire.css`) utilise le nouveau violet directement et colore également `.action-cost`. Samoth charge `samoth-subzero-theme.css` : les sélecteurs `.cc-turn-action:not(.is-used)`, `.cc-turn-bonus:not(.is-used)`, `.cc-turn-conc.is-active` imposent notamment bord/fond `#4FA9C1/#143344`, `#8C83BB/#292B47`, `#5CDDED/#184052` avec !important, distincts des outlines du socle ; le thème n'est donc pas neutre sur la sémantique. Encounter emploie des teintes de même famille mais des codes différents (`styles.css .economy-marker` et `.economy-mini`).
 
-**CIBLE** : conserver or / cyan / violet / vert pour tous, sans ambiguïté PV/soin. Proposer `#E879F9` pour la réaction car déjà le plus largement installé, mais choix `#B58AFF` vs `#E879F9` à arbitrer par Bryan ; aucune recoloration appliquée par cette documentation. Les couleurs de disponibilité ne changent pas avec la DA. Le fond, la matière, la bordure neutre et l'accent décoratif restent personnalisables. La couleur n'est jamais seule : texte « Disponible », « Utilisée », « Bloquée », « Concentration : [sort] », attribut disabled si non jouable, et raison dans le détail. Les valeurs d'état doivent rester lisibles même lorsque le bouton est désactivé.
+**CIBLE VALIDÉE (A5, 18/12/2026)** : conserver or / cyan / magenta / vert pour tous, sans ambiguïté PV/soin. La réaction utilise obligatoirement `#E879F9` dans les nouvelles évolutions du socle ; `#B58AFF` reste une divergence historique de Kobe/Foof à migrer progressivement, et non une alternative fonctionnelle. Aucune recoloration appliquée par cette révision documentaire. Les couleurs de disponibilité ne changent pas avec la DA. Le fond, la matière, la bordure neutre et l'accent décoratif restent personnalisables. La couleur n'est jamais seule : texte « Disponible », « Utilisée », « Bloquée », « Concentration : [sort] », attribut disabled si non jouable, et raison dans le détail. Les valeurs d'état doivent rester lisibles même lorsque le bouton est désactivé.
 
 Exemple de CSS cible (ne pas introduire dans cette mission) :
 
@@ -38,7 +38,7 @@ Exemple de CSS cible (ne pas introduire dans cette mission) :
 :root {
   --eco-action: #F5C542;
   --eco-bonus: #22D3EE;
-  --eco-reaction: #E879F9; /* proposition à confirmer */
+  --eco-reaction: #E879F9; /* standard validé A5 */
   --eco-concentration: #10B981;
 }
 [data-rpg-economy-glow=action] { --rpg-economy-glow: var(--eco-action); }
@@ -270,7 +270,7 @@ Ces tests n'établissent ni le rendu de la vraie cascade CSS ni les performances
 
 Toutes les assertions ci-dessous sont **CIBLES à exécuter**, pas résultats d'une recette matérielle :
 
-- [ ] UI-01 : action, bonus, réaction, concentration disponibles/utilisées, incapacité et fin de tour sur local + connecté ; vérifier les valeurs calculées par `getComputedStyle` ET libellés.
+- [ ] UI-01 : action, bonus, réaction, concentration disponibles/utilisées, incapacité et fin de tour sur local + connecté ; vérifier les valeurs calculées par `getComputedStyle` ET libellés, notamment réaction `#E879F9` sur tout composant nouveau ou migré. Les écarts historiques restent tracés jusqu'à migration.
 - [ ] UI-02/03 : plusieurs types de dégâts, soin, temporaire, jet social, raté, critique, doublon d'événement ; vérifier une carte visible, aucun dommage présenté comme appliqué avant confirmation et absence FX masquant une décision.
 - [ ] UI-04/05 : aucun overflow horizontal; compter scrolls; PV/CA, coût et commande principale accessibles sans défilement dans viewport 1180×820 et réduit ; boutons ≥44px ciblés. Overlay fermé, clavier ouvert, rotation paysage→portrait→paysage.
 - [ ] UI-06/07 : attaque favorite, sort à emplacement, bonus, réaction, concentration existante, charge épuisée ; vérifier grimoire après rendu et navigation (liste, filtre, favori, scroll); pas de faux CTA.

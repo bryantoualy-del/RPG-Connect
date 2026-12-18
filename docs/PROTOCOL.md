@@ -1,7 +1,7 @@
-# RPG Connect — PROTOCOL v1.0
+# RPG Connect — PROTOCOL v1.0.1
 
 **Date :** 18 décembre 2026  
-**Statut :** audit du contrat effectivement présent dans le code ; propositions explicitement CIBLE.  
+**Statut :** audit du contrat effectivement présent dans le code ; révision documentaire v1.0.1 (A1–A3 et A6), aucun changement de protocole.  
 **Portée :** bus RPG-Connect, console Encounter, transports Companion. Aucune modification du fil.  
 **Versions et conventions :** [ECOSYSTEM](ECOSYSTEM.md) §2 donne les commits exacts des dépôts. Les chemins et symboles de ce document se lisent à ces commits. [GAME_STANDARDS](GAME_STANDARDS.md) précise les résolutions locales ; [QA_CHECKLIST](QA_CHECKLIST.md) les scénarios.
 
@@ -9,9 +9,11 @@
 
 Source canonique de transport : [RPG-Connect/rpg-connect-server.js](https://github.com/bryantoualy-del/RPG-Connect/blob/515409b0c492b6539ea6cec35d857d1228fab81c/rpg-connect-server.js), [rpg-table-policy.js](https://github.com/bryantoualy-del/RPG-Connect/blob/515409b0c492b6539ea6cec35d857d1228fab81c/rpg-table-policy.js), [rpg-activity-protocol.js](https://github.com/bryantoualy-del/RPG-Connect/blob/515409b0c492b6539ea6cec35d857d1228fab81c/rpg-activity-protocol.js). Récepteur MJ : [Encounter/rpg-connect-mj.js](https://github.com/bryantoualy-del/Encounter/blob/bbbcbcca116ab5b166b41d45c3697edf920d65e6/rpg-connect-mj.js), notamment `send`, `command`, `onEvent`, `stateSyncPayload`, et les interceptions Table Libre vers L767–848. Clients : [Brackmard/rpg-connect-client.js](https://github.com/bryantoualy-del/Brackmard/blob/6fdb94104486536bfb01fa95fcc7feb801cf3868/rpg-connect-client.js), `companion-api.js`, `rpg-resolution.js`, `rpg-table-session.js`; Samoth et autres de la famille bridge ; [Kobe/connect.js](https://github.com/bryantoualy-del/Kobe/blob/dafe92bf4826dbd28b9d20ebb153ee2a4eddb5b2/src/kobe/connect.js), [Foof/connect.js](https://github.com/bryantoualy-del/Foof/blob/2745a7724f34f556ca17f461c40afe951d13a105/dist/connect.js), [Wonq/rpg-connect.js](https://github.com/bryantoualy-del/Wonq/blob/52f22fb0629e343f03a352720ae5721c5ae0abaf/rpg-connect.js).
 
-**Attention :** protocole réseau **v=1**, version de négociation `protocolVersion:1`, Mode Table Libre V5 ; la version serveur est `collective-2026-12-08-wonq`. Le serveur inclus dans Encounter est `hybrid-2026-10-11-lot2` et obsolète pour V5. « v1.0 » ici versionne le document, pas une nouvelle API. Les exemples ci-dessous sont sérialisations des constructions du code ou fixtures existantes, valeurs d'illustration non confidentielles. Une commande autorisée n'est pas nécessairement émise par tous les clients, et une fonctionnalité du client peut être inactive dans le mode courant. Le service distant n'a pas été certifié par cet audit statique.
+**Attention :** protocole réseau **v=1**, version de négociation `protocolVersion:1`, Mode Table Libre V5 ; la version serveur est `collective-2026-12-08-wonq`. Le serveur inclus dans Encounter est `hybrid-2026-10-11-lot2` et obsolète pour V5. « v1.0.1 » ici versionne uniquement le document, pas une nouvelle API. Les exemples ci-dessous sont sérialisations des constructions du code ou fixtures existantes, valeurs d'illustration non confidentielles. Une commande autorisée n'est pas nécessairement émise par tous les clients, et une fonctionnalité du client peut être inactive dans le mode courant. Le service distant n'a pas été certifié par cet audit statique.
 
 ## 2. Transport / négociation / identité
+
+**DÉCISION A2 (18/12/2026)** : Table Libre prioritaire pour les futures applications. Maintenir les capacités Guidé des anciens profils qui le supportent, sans obligation de Guidé pour un nouveau Companion. Déclarer explicitement les modes supportés ; ne pas convertir un échec en Guidé en mutation locale silencieuse. Priorité d'intégration A1 : Igor, puis Companions actifs. Identifiants, allowlists et enveloppes observés ci-dessous restent inchangés.
 
 - WebSocket texte JSON : chaque message inclut `v:1`, `type` chaîne non vide. `maxPayload:65536`; le serveur rejette JSON re-sérialisé de longueur >65000. `GET /health` retourne `{ok:true,rooms:<nombre>,protocolVersion:1,serverVersion,capabilities}`.
 - Serveur Node >=20, port env `PORT`/3000 ; requiert `RPG_CONNECT_GM_KEY` d'au moins 24 caractères, comparaison timing-safe, origines configurables via `RPG_CONNECT_ORIGINS` et `RPG_CONNECT_ADDITIONAL_ORIGINS` (sans liste, toute origine). Aucun exemple de clé/jeton réel dans ce document.
@@ -276,6 +278,17 @@ En Guidé, `resolution:mode` payload `mode:"free"|"encounter",generation:entier 
 
 `ack` / `queued` ne veulent pas dire « action appliquée ». Faire apparaître réception serveur, validation MJ, erreur, incertitude/retour oral. **CIBLE :** identifiants globaux stables (UUID), scope de salle/combat, empreinte payload canonique et type, outbox versionnée si réémission approuvée ; rejeter même ID + contenu différent, ne jamais renvoyer action avec nouvel ID pour résoudre une incertitude. Tester reconnexion du MJ et du PJ séparément, reprise d'ancien epoch, même revision avec contenu différent, socket remplacé (4001), reset du processus serveur, saturation des files. Ne jamais faire passer une correction de marker pour un nouveau tour.
 
+### Étude de persistance tactique après redémarrage (A3)
+
+**Décision validée :** étudier une persistance minimale des données tactiques, sans engagement d'implémentation. Le bus audité reste volatil ; les clients ne doivent pas promettre de restauration après redémarrage.
+
+Livrable attendu de l'étude, à faire approuver avant tout changement du fil ou du stockage :
+
+- Inventorier les champs indispensables à la projection publique (salle, participants, tour, révisions/epochs, états tactiques autorisés) et justifier chaque donnée conservée ; aucun journal privé, inventaire, détail de ressources privées ni jet privé Table Libre.
+- Comparer la restauration des snapshots tactiques avec réconciliation depuis les clients et le MJ ; distinguer reprise de socket, redémarrage processus, perte/expiration de salle. Conserver l'autorité locale des Companions en Table Libre.
+- Définir isolation de salle, accès/identités, protection des invitations et secrets, rétention/expiration, migration/restauration, stratégie de conflit et idempotence. Ne pas restaurer une commande périmée ni réexécuter des dégâts/soins à partir d'un snapshot.
+- Proposer coûts, dépendances, plan de rollback et scénarios QA-W10 ; statuer séparément sur conservation des reçus, outbox/rejeu, ACK perdu et durée de rétention. Ces options restent ouvertes.
+
 ### Activité guidée
 
 `rpg-activity-protocol.js/publicActivity` requiert un id non vide ≤120 et texte ; projection `id,combatId,actor,action,target,text,stage,kind,effect,significant`, champs numériques finis `round,turn,roll,damage,heal` bornés 0..100000. Chaînes bornées de 40–600 caractères ; `appendActivity` retient 500 entrées et 2000 IDs, enrichies serverEpoch/order/time. Fixture `rpg-connect-protocol.test.js:L81-91` :
@@ -315,4 +328,5 @@ Pas de publication en Table Libre, pas d'inventaire/journal privé envoyé comme
 1. Ajouter un sous-type seulement si besoin de jeu approuvé et étude de compatibilité ; définir mode, rôle, version, directions, champs exigés et bornes, erreur, ACK/rejeu. L'autorité reste locale pour PJ en Table Libre ; pas de fuite par payload flexible.
 2. Fixtures JSON pin commit des émetteurs/récepteurs ; test positif et rejet (mauvais rôle, identité, combat, doublon identique/différent, epoch/révision). Construire un validateur unique par enveloppe + payload.
 3. Déployer bus compatible avant clients, conserver version/feature negotiation, option de rollback ; en CI, lancer tests contre le dépôt RPG-Connect canonique et non le serveur obsolète d'Encounter.
-4. Voir [QA_CHECKLIST](QA_CHECKLIST.md) : tests réseau réels, tablette, rupture et reprises ; aucun changement de protocole pendant l'audit actuel.
+4. Mutualiser transport et contrats via modules versionnés et adaptateurs (A6), migration progressive Igor puis profils actifs (A1), sans changement des règles natives de sorts/coûts (A4).
+5. Voir [QA_CHECKLIST](QA_CHECKLIST.md) : tests réseau réels, tablette, rupture et reprises ; aucun changement de protocole pendant l'audit actuel.
