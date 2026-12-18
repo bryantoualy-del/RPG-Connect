@@ -64,6 +64,59 @@ test('contrat MJ étendu : toutes les commandes Encounter autorisées traversent
  player.close();gm.close();
 });
 
+
+test('Igor conserve une seule identité après reconnexion en Table Libre', async () => {
+ const clientCapabilities=['table-free-v5','hybrid-resolution-v4','event-receipts','initiative-ack','attack-id-ledger','authoritative-save-v1','state-revisions','condition-revisions'];
+ const gm=await open();
+ const player=await open();
+ const replacement=await open();
+ try {
+  const welcome=wait(gm,'welcome');
+  send(gm,{type:'hello',role:'gm',key:process.env.RPG_CONNECT_GM_KEY,clientCapabilities});
+  const {room}=await welcome;
+  const invitation=wait(gm,'invite');
+  send(gm,{type:'invite',characterId:'igor'});
+  const {characterId,payload:{token}}=await invitation;
+  assert.equal(characterId,'igor');
+  const hello={type:'hello',role:'player',room,characterId,token,clientCapabilities};
+  const joined=wait(player,'welcome');
+  send(player,hello);
+  assert.equal((await joined).payload.sessionMode,'table-free');
+
+  const projected=wait(gm,'state');
+  send(player,{type:'state',state:{
+   characterId,characterName:'Igor Dragan',stateEpoch:'igor-test',stateRevision:1,
+   hp:{current:60,max:76,temp:5},ac:19,statuses:['À terre'],
+   turn:{action:true,bonus:false,reaction:true},resources:{superiorityDice:3}
+  }});
+  const {state}=await projected;
+  assert.deepEqual(state.hp,{current:60,max:76,temp:5});
+  assert.equal(state.ac,19);
+  assert.deepEqual(state.statuses,['À terre']);
+  assert.deepEqual(state.turn,{action:true,bonus:false,reaction:true});
+  assert.equal(state.resources,undefined);
+
+  const replaced=new Promise(resolve=>player.once('close',resolve));
+  const rejoined=wait(replacement,'welcome');
+  const roster=wait(gm,'roster');
+  send(replacement,hello);
+  assert.equal((await rejoined).characterId,'igor');
+  assert.equal(await replaced,4001);
+  const rows=(await roster).payload.players.filter(row=>row.characterId==='igor');
+  assert.equal(rows.length,1);
+  assert.equal(rows[0].online,true);
+  assert.deepEqual(rows[0].state,state);
+
+  const rejectedCorrection=wait(gm,'queued');
+  send(gm,{type:'command',characterId,event:{id:'igor-hp-test',type:'hp:set',characterId,payload:{value:1}}});
+  assert.equal((await rejectedCorrection).result,'local-only');
+ } finally {
+  gm.terminate();
+  player.terminate();
+  replacement.terminate();
+ }
+});
+
 test.after(async()=>{for(const client of wss.clients)client.terminate();await new Promise(resolve=>server.close(resolve))});
 
 test('protocole et capacités incompatibles : refus explicite',async()=>{
