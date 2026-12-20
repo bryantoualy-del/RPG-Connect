@@ -1,5 +1,7 @@
 # RPG Connect — Ecosystem Standards v1.0.1
 
+**Amendement normatif V1.1 — Manual Resource Control (20/12/2026) :** voir la section finale de ce document. La baseline V1.0.1 ci-dessous reste historique ; les exigences MRC approuvées complètent les décisions A1–A6.
+
 **Date de l’audit :** 18 décembre 2026 · **Révision documentaire :** 18 décembre 2026 (v1.0.1, arbitrages de Bryan)  
 **Statut :** référentiel d'audit statique, base de convergence ; aucune modification d'application.  
 **Responsabilité :** Orchestrator + Software Architect.  
@@ -182,3 +184,23 @@ Chaque lot produit un rapport de diff, la matrice des versions compatibles, l'é
 - Dans toute mission suivante, lire les cinq fichiers de `RPG-Connect/docs` à HEAD, puis comparer les commits sources à la table de référence. Une divergence ultérieure déclenche un amendement de standard, jamais une supposition de conformité.
 - **Vérifié** = comportement lu dans le code ou testé, avec référence ; **cible** = recommandation à mettre en œuvre après décision ; **décision validée** = arbitrage approuvé, non preuve de déploiement ; **inconnu** = preuve insuffisante. Une évolution fonctionnelle nécessite version, justification, impact, recette et compatibilité.
 - Modifier ces cinq documents par commit documentaire séparé lorsque les conventions changent. Ne pas rétroactivement écraser une preuve liée à une ancienne version.
+
+---
+
+## Amendement normatif V1.1 — Manual Resource Control (20/12/2026)
+
+**Décision validée MRC-01 à MRC-05.** Applicable à tout nouveau Companion et à la prochaine migration de chaque Companion existant (A1 : Igor puis profils actifs). Le joueur et le MJ doivent pouvoir reprendre la main selon leurs autorités respectives. Une ressource applicable non éditable est un écart bloquant de conformité ; une exception de classe absente est N/A justifié, jamais une omission.
+
+| ID | Exigence obligatoire | Référentiel détaillé / responsable |
+|---|---|---|
+| MRC-01 | Correction indépendante de toutes ressources, compteurs, maximums et états applicables | [GAME_STANDARDS](GAME_STANDARDS.md) / Game Designer |
+| MRC-02 | Grimoire dynamique, sorts connus/préparés et emplacements par niveau/pool | [GAME_STANDARDS](GAME_STANDARDS.md) / Game Designer |
+| MRC-03 | Correction rapide en combat + édition avancée tactile, sans friction | [UI_STANDARDS](UI_STANDARDS.md) / UI Architect |
+| MRC-04 | Persistance locale, publication tactique autorisée, cohérence et absence de double application | [PROTOCOL](PROTOCOL.md) / Software Architect |
+| MRC-05 | Recette exhaustive par ressource et non-régression, preuves de conformité | [QA_CHECKLIST](QA_CHECKLIST.md) / QA Engineer |
+
+L'Orchestrator exige l'inventaire des ressources de la fiche et du code, la matrice MRC par profil/mode et les résultats de recette avant de déclarer conforme. Appliquer les cinq exigences ensemble ; aucune suppression d'automatisme ni changement de règle native (A4). Les modules partagés restent versionnés et migrés progressivement (A6) ; évaluer et réutiliser les briques existantes, notamment `rpg-resources.js`, qui capture actuellement les coûts pour l'undo et n'est pas un gestionnaire complet. Un éventuel ResourceManager est une piste d'architecture, pas un nouveau module décidé ou livré.
+
+Préserver A1–A6, en particulier Table Libre prioritaire et Guidé historique, réaction #E879F9, DA propres et étude A3 (pas de promesse de persistance serveur). Cette V1.1 est documentaire, distincte du lot « V1.1 contrat » historique et de la version des applications ou du protocole.
+
+**État de l'audit MRC :** main du bus au [5d725b0b](https://github.com/bryantoualy-del/RPG-Connect/tree/5d725b0b237f46a0641997a937c0d41cc38650c7) inclut désormais `igor` dans le registre serveur ; Encounter main consulté inclut aussi l'ID. Les anciennes observations sur l'absence d'Igor restent des constats historiques de la baseline du 18/12, non des constats actuels ; aucune certification d'intégration ou de production n'est déduite. La conformité MRC des applications reste à auditer et tester lors de leur migration.
