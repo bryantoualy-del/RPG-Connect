@@ -1,5 +1,7 @@
 # RPG Connect — PROTOCOL v1.0.1
 
+**Amendement normatif V1.1 — Manual Resource Control (20/12/2026) :** voir la section finale de ce document. La baseline V1.0.1 ci-dessous reste historique ; les exigences MRC approuvées complètent les décisions A1–A6.
+
 **Date :** 18 décembre 2026  
 **Statut :** audit du contrat effectivement présent dans le code ; révision documentaire v1.0.1 (A1–A3 et A6), aucun changement de protocole.  
 **Portée :** bus RPG-Connect, console Encounter, transports Companion. Aucune modification du fil.  
@@ -330,3 +332,21 @@ Pas de publication en Table Libre, pas d'inventaire/journal privé envoyé comme
 3. Déployer bus compatible avant clients, conserver version/feature negotiation, option de rollback ; en CI, lancer tests contre le dépôt RPG-Connect canonique et non le serveur obsolète d'Encounter.
 4. Mutualiser transport et contrats via modules versionnés et adaptateurs (A6), migration progressive Igor puis profils actifs (A1), sans changement des règles natives de sorts/coûts (A4).
 5. Voir [QA_CHECKLIST](QA_CHECKLIST.md) : tests réseau réels, tablette, rupture et reprises ; aucun changement de protocole pendant l'audit actuel.
+
+---
+
+## Amendement normatif V1.1 — MRC-04 · intégrité, autorité et persistance
+
+Exigence cible obligatoire, **sans nouvelle API ni changement du protocole v=1 dans cette révision documentaire**. Une correction est une mutation d'état explicite, distincte d'une action de jeu : un seul chemin métier validé et atomicité pour les champs couplés, ID stable et révision/epoch selon contrat applicable, pas de double débit, double restauration, événement de dégâts/soins fictif ni boucle écho. Réutiliser les structures natives et les modules versionnés (A6), documenter l'autorité champ par champ et éviter tout second compteur miroir.
+
+- **Table Libre V5** : le Companion propriétaire corrige localement et publie seulement les champs autorisés par `tacticalState` (PV/CA/états/concentration/économie d'action ; conserver les exceptions de partage expressément existantes telles que bénédiction/inspiration et leurs contraintes). Encounter reflète cette projection ; slots, détails des charges et grimoire restent privés. Le MJ peut corriger ses propres états et demander oralement ou par message autorisé une correction PJ ; aucune mutation distante forcée. `resource:set`, `hp:set`, `tempHp:set`, `conditions:set` ne sont pas autorisés en Table Libre : ne pas contourner whitelist ou ajouter de champ caché dans statuses. Aucune publication de jet, inventaire ou grimoire privé.
+- **Guidé historique** : conserver l'autorité MJ applicable et le contrat existant dont `resource:set` lorsqu'effectivement supporté aux deux extrémités. Vérifier rôles, clés, bornes et autorisations ; accepter/refuser avec résultat visible, jamais mutation de secours silencieuse. Les ressources locales ne deviennent pas toutes publiques. Une extension de contrat exige étude/version/adaptateurs et validation distinctes.
+- **Persistance locale obligatoire** : valeurs actuelles/max, ressources personnalisées, grimoire/préparation, corrections et versions de schéma survivent au reload/reconnexion normale ; ne pas réinitialiser à la reconnexion. Sauvegarder la mutation cohérente avant confirmation de réussite ; sur erreur de stockage, signaler et restaurer ou conserver explicitement état non sauvegardé avec moyen de réessai, sans perte silencieuse. Respecter isolation par personnage et session, migrations de sauvegarde et données existantes.
+- **Réseau** : après retour en ligne, republier uniquement l'état autorisé avec scope et révision valides ; gérer snapshot périmé, doublons, conflit même révision, perte ACK, changement de salle et socket remplacé. Ne jamais réémettre une correction sous un nouvel ID pour lever une incertitude ni rejouer une transaction obsolète. La politique de rejeu propre au profil reste à auditer ; afficher conflit/incertitude et résoudre explicitement. ACK transport ≠ validation MJ. Tester multi-client et offline.
+- **Redémarrage du bus** : A3 demeure une étude ; aucune garantie de restauration des salles, tokens ou données serveur. Préserver l'état local du joueur, signaler la perte de salle et permettre réinvitation/republier l'état public avec autorité correcte. N'introduire aucune persistance des détails privés sur le bus.
+
+Contrôle additionnel sur main du 20/12 : le [bus au 5d725b0b](https://github.com/bryantoualy-del/RPG-Connect/blob/5d725b0b237f46a0641997a937c0d41cc38650c7/rpg-connect-server.js) déclare `collective-2026-12-18-igor` et inclut Igor ; [rpg-table-policy.js](https://github.com/bryantoualy-del/RPG-Connect/blob/5d725b0b237f46a0641997a937c0d41cc38650c7/rpg-table-policy.js) confirme les exclusions ci-dessus. La baseline de ce document reste historique, et aucune vérification du service distant n'a été effectuée. Recette [QA_CHECKLIST](QA_CHECKLIST.md) MRC-05.
+
+## Amendement V1.2 — Spell Resolution & Combat Flow
+
+Appliquer SR-06 à SR-08. Le contrat V1.2 décrit la cible et n’active aucune modification du protocole à lui seul. Voir le [standard V1.2](SPELL_RESOLUTION_V1.2.md).

@@ -1,5 +1,7 @@
 # RPG Connect — UI Standards V1.0.1
 
+**Amendement normatif V1.1 — Manual Resource Control (20/12/2026) :** voir la section finale de ce document. La baseline V1.0.1 ci-dessous reste historique ; les exigences MRC approuvées complètent les décisions A1–A6.
+
 **Révision :** 2026-12-18 (v1.0.1, arbitrage A5 validé) · **Statut :** référentiel d'audit et cible de convergence, non migration.  
 **Portée :** Companion tablette paysage (iPad Air 5), Encounter tablette MJ (Samsung S7 FE).  
 Voir aussi [ECOSYSTEM](ECOSYSTEM.md), [GAME_STANDARDS](GAME_STANDARDS.md), [PROTOCOL](PROTOCOL.md), [QA_CHECKLIST](QA_CHECKLIST.md).
@@ -307,3 +309,19 @@ Audit réalisé sur snapshots de `main` du propriétaire `bryantoualy-del`. Lien
 Preuve de duplication : les manifestes Git des commits ci-dessus montrent un même blob pour `rpg-connect-client.css`, `companion-feedback.css`, `rpg-journal-ui.js` sur les clients modernes (Kobe chemins `src/companion/`), même blob `rpg-multi-target-ui.js` sur sept clients ; plusieurs blobs de résultats et de dés. Mutualiser d'abord les modules strictement identiques, puis converger les variantes avec tests et documenter toute exception. Le renderer par défaut de dés et de carte de résultat ne doit pas être forké pour personnaliser uniquement la palette.
 
 **Limites** : audit statique du HTML/JS/CSS des snapshots. Les branches déployées, la vraie cascade calculée en navigateur (y compris classes dynamiques), le rendu des assets binaires et le ressenti sur appareils physiques ne sont pas certifiés ; les dépendances historiques chargées à distance par certains bootstraps nécessitent une recette séparée. Les seuils de densité, performance et clics marqués CIBLE sont proposés et non des mesures antérieures. Aucun changement de code applicatif, contrat, DA ou comportement n'est autorisé dans cette mission. Toute modification de standard doit mentionner l'ID UI concerné, la justification, la preuve, l'impact multi-Companions et le résultat QA.
+
+---
+
+## Amendement normatif V1.1 — MRC-03 · ergonomie tactile
+
+Deux niveaux obligatoires, adaptés à la ressource et au profil :
+- **Correction rapide** : valeur courante/max lisible, + et − accessibles depuis combat/ressources (slots par niveau/pool inclus), sans changement d'écran imposé ni confirmation répétitive. États, concentration et économie d'action ont des contrôles explicites adaptés. Correction en un tap lorsque le contrôle est affiché, feedback immédiat ; désactiver clairement les bornes, permettre l'inverse immédiatement. Distinguer visuellement correction manuelle et lancement/activation pour éviter les erreurs.
+- **Édition avancée** : mode dédié et identifiable pour saisir valeurs/max, CA, ajouter/retirer ressources et sorts, modifier préparation et données du grimoire. Afficher les contraintes et la provenance, valider les saisies ; demander confirmation uniquement pour opération destructive, conflit ou conséquence irréversible. Fermer/revenir au combat sans perdre contexte, filtre, scroll, cible ni sélection valide.
+
+Cibles tactiles idéalement ≥44×44 CSS px, zones séparées, libellés accessibles, contraste et états indisponibles explicites ; ne pas réduire la lisibilité à la couleur. Tester iPad Air 5 paysage 1180×820 et zone utile réelle Safari/PWA, sans clipping ni scrolls imbriqués ; Encounter Samsung S7 FE pour les états partagés ou contrôles autorisés. Préserver la DA de chaque Companion, les conventions de résultat/action et réaction magenta #E879F9 (A5). La correction n'émet pas de FX de lancement, ne déclenche pas de dé ni de ciblage. Afficher sauvegarde/erreur et, uniquement pour états partageables, statut de synchronisation/incertitude ; ne pas afficher de succès trompeur après déconnexion. Préserver l'autonomie offline.
+
+Recette obligatoire [QA_CHECKLIST](QA_CHECKLIST.md) MRC-05 ; règles et autorité voir [GAME_STANDARDS](GAME_STANDARDS.md) et [PROTOCOL](PROTOCOL.md).
+
+## Amendement V1.2 — Spell Resolution & Combat Flow
+
+Appliquer SR-01 et SR-05. Une action principale, une séquence FX puis une carte, avec des résultats Échec/Réussite informatifs. Préserver la DA et la lisibilité à 1180 × 820. Voir le [standard V1.2](SPELL_RESOLUTION_V1.2.md).

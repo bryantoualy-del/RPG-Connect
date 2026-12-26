@@ -1,5 +1,7 @@
 # RPG Connect — GAME_STANDARDS V1.0.1
 
+**Amendement normatif V1.1 — Manual Resource Control (20/12/2026) :** voir la section finale de ce document. La baseline V1.0.1 ci-dessous reste historique ; les exigences MRC approuvées complètent les décisions A1–A6.
+
 **Date :** 18 décembre 2026 · **Statut :** référentiel de reverse-engineering ; révision v1.0.1 avec arbitrages A2 et A4 validés, sans changement de règles.
 
 ## 0. Contrat de lecture
@@ -272,3 +274,19 @@ Tous les tests ci-dessous sont **cibles** ; exécuter sur nouvelle version, avec
 ## 13. Décisions et maintenance
 
 Les règles de campagne doivent être validées par Bryan, pas déduites d'un bouton ni d'une limitation du code. A2 et A4 sont validés dans [ECOSYSTEM](ECOSYSTEM.md). Les autres points ouverts (§3,4,6,7,9) restent des questions de mise en œuvre ; aucune modification des variantes existantes ne doit être déduite des cibles. En cas d'évolution, mettre à jour ce document et les contrats/protocoles et scénarios concernés dans la même PR ; citer commit, fichier, fonction, test exécuté et règle justificative, marquer ce qui demeure non testé. Les invariants d'autorité, d'idempotence et de non-régression priment sur la facilité de copier un personnage de référence.
+
+---
+
+## Amendement normatif V1.1 — MRC-01 et MRC-02
+
+**MRC-01 — contrôle manuel universel.** Inventorier pour chaque profil toutes les ressources réellement présentes dans la fiche et le moteur : PV actuels/max et temporaires, CA (base/bonus temporaires), dés de vie, slots par niveau et pool distinct, inspiration, charges d'objets, usages de classe/race/dons, points de magie/ki et autres réserves spécifiques, munitions/consommables, états/durées, concentration, actions/bonus/réactions et compteurs spécifiques (frappes, mouvement, etc.). Inclure les futures ressources sans exception arbitraire. Documenter ID stable, unité, valeur courante/max si applicable, limites, coûts, récupération, autorité et portée de partage. Permettre addition/retrait et saisie directe, modification du plafond/configuration en édition avancée ; ajout/retrait des ressources personnalisables. Les états booléens ou qualitatifs ont une commande adaptée (activer/désactiver, sélectionner, ajouter/retirer). Pour les valeurs dérivées, permettre de corriger les entrées ou une surcharge explicite traçable, sans incohérence avec le calcul. Ne pas imposer de compteur fictif à une ressource illimitée.
+
+Respecter bornes et unités du profil (entier 0..max pour les pools usuels, exceptions documentées). Une réduction du maximum sous le courant exige traitement explicite et cohérent (prévisualiser et confirmer l'ajustement), aucune troncature silencieuse. Les corrections doivent être indépendantes des lancers, dés, ciblage, dépenses, repos et transitions de tour ; gérer seulement les conséquences intrinsèques de règle (ex. état à 0 PV, fin de concentration). Une correction de réaction n'est pas un début de tour. Permettre correction inverse/undo ciblé sans écraser un changement ultérieur. Les règles maison, variantes, coûts, délais de débit et recharges natifs restent inchangés (A4).
+
+**MRC-02 — grimoire dynamique.** Pour tous les profils lanceurs, autoriser ajout, modification et retrait de sorts connus/inscrits, changement de préparation lorsque applicable, et réglage des emplacements disponibles et maximums pour chaque niveau et pool (y compris pacte, slots spéciaux, usages gratuits et charges liés aux objets si présents). Distinguer sort connu, préparation, favori, disponibilité, coût et pool ; les cantrips ne consomment pas de slot. Respecter les règles de classe, les restrictions de préparation et les variantes validées ; une dérogation MJ explicite ne change pas la règle automatique. L'édition d'un sort ou d'un slot ne lance pas le sort et ne déclenche aucun coût ni FX de résolution. Conserver données, ID, liens et icônes existants ; les sorts ajoutés doivent posséder les données structurées nécessaires (nom, niveau, type/coût, source, préconditions, jet/DD, cibles, effets/durée selon le cas). Si mécanique incomplète, afficher clairement résolution manuelle, jamais automatisation inventée. Retrait d'un sort actif ou changement d'un pool utilisé en transaction exige contrôle explicite du conflit ; ne pas effacer l'historique ni annuler silencieusement une concentration en cours. Les modifications survivent au reload et à la reconnexion (MRC-04). Profils non lanceurs : N/A grimoire justifié, mais ressources universelles obligatoires.
+
+Voir [UI_STANDARDS](UI_STANDARDS.md) MRC-03, [PROTOCOL](PROTOCOL.md) MRC-04 et [QA_CHECKLIST](QA_CHECKLIST.md) MRC-05.
+
+## Amendement V1.2 — Spell Resolution & Combat Flow
+
+Appliquer SR-01 à SR-04 et SR-06. Les verdicts et défenses des cibles relèvent d’Encounter. Préserver les règles de déclaration, les coûts natifs et les variantes validées. Voir le [standard V1.2](SPELL_RESOLUTION_V1.2.md).

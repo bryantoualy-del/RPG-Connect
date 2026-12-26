@@ -1,5 +1,7 @@
 # QA_CHECKLIST — « Un combat sans friction »
 
+**Amendement normatif V1.1 — Manual Resource Control (20/12/2026) :** voir la section finale de ce document. La baseline V1.0.1 ci-dessous reste historique ; les exigences MRC approuvées complètent les décisions A1–A6.
+
 **RPG Connect — Ecosystem Standards V1.0.1 — audit du 18 décembre 2026, arbitrages du 18 décembre 2026**
 
 Contrat de recette applicable aux futurs Companion, Encounter et RPG-Connect. Références : [ECOSYSTEM](ECOSYSTEM.md), [PROTOCOL](PROTOCOL.md), [GAME_STANDARDS](GAME_STANDARDS.md), [UI_STANDARDS](UI_STANDARDS.md).
@@ -208,3 +210,25 @@ Pour un changement exclusivement documentaire, exiger cinq fichiers dans RPG-Con
 **Revue indépendante du référentiel V1.0 (18/12/2026) — PASS documentaire avec réserves applicatives.** Le QA Engineer, distinct des rédacteurs Software/UI/Game, a contrôlé les cinq documents : 93 liens vers versions/chemins GitHub recoupés avec les manifestes, 41/41 commandes et 19 enveloppes confrontées au serveur, variantes de blobs recalculées, codes couleurs et fonctions martiales comparés aux sources, sens des booléens et cohérence des tests d'acceptation. Les deux FAIL des suites originales et le rejet Igor restent visibles ; ce PASS est un avis de publication **documentaire**, pas une certification du système. La couverture des payloads générés dynamiquement, le rendu tablette physique, la performance et le service distant demeurent NON TESTÉS. Aucun écart documentaire bloquant identifié après revue.
 
 **Révision v1.0.1 — arbitrages :** les résultats de la baseline du 18/12/2026 demeurent inchangés ; aucune nouvelle exécution des suites applicatives n'est revendiquée pour cette révision exclusivement documentaire.
+
+---
+
+## Amendement normatif V1.1 — MRC-05 · gate de conformité
+
+Exécuter pour chaque nouveau Companion ou migration la matrice exhaustive (pas seulement un échantillon de ressources). Pour chaque ressource de la fiche et du moteur, consigner ID/type, mode, valeur/max, autorité, contrôle rapide/avancé, tests applicables, attendu/observé, preuve, verdict, SHA et appareil. N/A justifié uniquement si capacité absente. La conformité MRC exige tous les tests critiques applicables PASS ; FAIL ou NON TESTÉ critique bloque la déclaration de conformité. Une ressource applicable non modifiable est P1 (P0 si corruption ou impossibilité de jouer).
+
+| ID QA | Exécution obligatoire | Attendu |
+|---|---|---|
+| QA-MRC-01 (MRC-01) | Pour chaque compteur, +/−, saisie, 0/max, invalide, max modifié, ressource spécifique ; état, CA, concentration et réactivation action/bonus/réaction | Valeur correcte, bornes/exception documentées, mutation inverse possible ; aucun reset de tour, coût annexe ou dégât fictif |
+| QA-MRC-02 (MRC-02) | Pour chaque niveau/pool : consommer/récupérer manuellement ; lancer normal, annuler, repos, slot épuisé ; ajouter/éditer/retirer/préparer sort selon classe ; sort actif/conflit, données incomplètes | Aucune dépense lors de l'édition ; un seul débit au lancer, règles natives, grimoire persistant ; conflit explicite et pas de lancement fictif |
+| QA-MRC-03 (MRC-03) | Tablette paysage réelle et simulation : correction rapide, tap aux bornes, touche rapide répétée, édition avancée, annulation/navigation | Accessible sans quitter combat pour valeur courante ; feedback, contraste, cibles tactiles, pas de clipping/confirmation superflue, magenta réaction |
+| QA-MRC-04a (MRC-04) | Mode autonome, reload, coupure, reconnexion, échec stockage/quota, migration sauvegarde | Valeurs/max/grimoire conservés ou erreur explicite ; aucun reset silencieux ni perte de données |
+| QA-MRC-04b (MRC-04) | Table Libre : inspecter trafic et rendu Encounter, corrections tactiques autorisées, slots/grimoire privés, commandes forcées interdites ; Guidé si supporté | Projection correcte ; pas de fuite ni contournement de whitelist ; autorité respectée |
+| QA-MRC-04c (MRC-04) | Doubles taps intentionnels vs retransmission, ACK perdu, snapshot périmé, conflit, socket remplacé, autre salle, redémarrage bus | Pas de double mutation/écho ni écrasement silencieux ; correction/republication cohérente, réinvitation si nécessaire ; pas de promesse de persistance serveur |
+| QA-MRC-05 (MRC-05) | Rejouer parcours de combat, repos, multi-cible, annulation, réaction, concentration, règles spécifiques et synchronisation avant/après | Aucune régression ; comparer la baseline propre au profil (A4), preuves réseau et captures sur appareil |
+
+Vérifier [GAME_STANDARDS](GAME_STANDARDS.md) MRC-01/02, [UI_STANDARDS](UI_STANDARDS.md) MRC-03, [PROTOCOL](PROTOCOL.md) MRC-04. Reporter les écarts et prioriser Igor puis actifs. Ajouter cette gate aux critères d'acceptation précédents, sans supprimer une ancienne recette. **Résultats V1.1 documentaire :** aucun test applicatif MRC exécuté, tous NON TESTÉS ; les résultats historiques précédents restent attachés à leurs SHA. Aucun déploiement ni modification applicative n'est autorisé par cette révision.
+
+## Amendement V1.2 — Spell Resolution & Combat Flow
+
+Exécuter la recette SR-01 à SR-08 par profil. Documenter PASS, FAIL et NON TESTÉ avec SHA, mode, appareil et preuves. Voir le [standard V1.2](SPELL_RESOLUTION_V1.2.md).
