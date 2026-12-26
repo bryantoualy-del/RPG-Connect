@@ -144,3 +144,33 @@ test('activité collective : publication MJ, réception joueur et rejeu après r
  const again=await open(),sync=wait(again,'activity-sync');send(again,{type:'hello',role:'player',room,characterId:'rufus',token});const entries=(await sync).payload.entries;assert.equal(entries.length,1);assert.equal(entries[0].id,'migration-activity');
  gm.terminate();again.terminate();
 });
+
+test('Une déclaration Table Libre est filtrée et remise une seule fois au MJ compatible',async()=>{
+ const caps=['table-free-v5','hybrid-resolution-v4','event-receipts','initiative-ack','attack-id-ledger','authoritative-save-v1','state-revisions','condition-revisions'];
+ const gm=await open(), player=await open();
+ try{
+  const welcome=wait(gm,'welcome');
+  send(gm,{type:'hello',key:process.env.RPG_CONNECT_GM_KEY,role:'gm',clientCapabilities:[...caps,'spell-intent-preview-v1']});
+  const {room}=await welcome;
+  const invitation=wait(gm,'invite');
+  send(gm,{type:'invite',characterId:'foof-houn'});
+  const {payload:{token}}=await invitation;
+  const joined=wait(player,'welcome'),presence=wait(player,'table-presence');
+  send(player,{type:'hello',role:'player',room,characterId:'foof-houn',token,clientCapabilities:caps});
+  await joined;
+  assert.equal((await presence).payload.spellIntents,true);
+  const event={id:crypto.randomUUID(),type:'spell:intent',characterId:'foof-houn',payload:{version:1,combatId:'fight-1',level:3,spell:'Boule de feu',notes:'Zone',kind:'save',ability:'DEX',dc:16,failure:29,success:14,damageType:'feu',slots:[1]}};
+  let count=0;
+  gm.on('message',raw=>{if(JSON.parse(String(raw)).type==='event')count++;});
+  const delivered=wait(gm,'event'),ack=wait(player,'ack');
+  send(player,{type:'event',event});
+  assert.equal((await ack).id,event.id);
+  const received=(await delivered).event;
+  assert.equal(received.payload.success,14);
+  assert.equal(received.payload.slots,undefined);
+  const replay=wait(player,'ack');
+  send(player,{type:'event',event});
+  await replay;
+  assert.equal(count,1);
+ }finally{gm.close();player.close();}
+});
