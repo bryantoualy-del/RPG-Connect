@@ -18,5 +18,30 @@ export function normalizeSpellIntent(payload) {
   if (payload.kind === 'pool' && amount(payload.amount) && validText(payload.duration, 80)) {
     return {version, combatId, spell, level, notes, kind:'pool', amount:payload.amount, duration:payload.duration};
   }
+  if (payload.kind === 'attack' && Array.isArray(payload.attacks) &&
+      payload.attacks.length > 0 && payload.attacks.length <= 20) {
+    const ids = new Set();
+    const attacks = payload.attacks.map(attack => {
+      if (!attack || !validText(attack.id, 80) || ids.has(attack.id) ||
+          !Number.isInteger(attack.natural) || attack.natural < 1 || attack.natural > 20 ||
+          !Number.isInteger(attack.total) || attack.total < -99 || attack.total > 199 ||
+          typeof attack.critical !== 'boolean' || !amount(attack.damage) ||
+          !validText(attack.damageType, 32)) {
+        throw Error('Attaque de sort invalide');
+      }
+      ids.add(attack.id);
+      const {id, natural, total, critical, damage, damageType} = attack;
+      return {id, natural, total, critical, damage, damageType};
+    });
+    return {version, combatId, spell, level, notes, kind:'attack', attacks};
+  }
+  if (payload.kind === 'automatic' && amount(payload.amount) &&
+      ['damage', 'heal', 'temporary-hp'].includes(payload.effect) &&
+      (payload.effect !== 'damage' || validText(payload.damageType, 32))) {
+    const {effect, amount: value} = payload;
+    const result = {version, combatId, spell, level, notes, kind:'automatic', effect, amount:value};
+    if (effect === 'damage') result.damageType = payload.damageType;
+    return result;
+  }
   throw Error('Résultat de sort invalide');
 }

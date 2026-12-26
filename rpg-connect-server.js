@@ -85,7 +85,7 @@ wss.on('connection',ws=>{
   }catch(error){send(ws,{type:'error',message:String(error.message||'Erreur')});if(!role)ws.close(4003,'Accès refusé')}});
   ws.on('close',()=>{if(!room)return;if(role==='gm'&&room.gm===ws){room.gm=null;if(room.sessionMode===TABLE)room.pending.clear();}if(role==='player'&&room.players.get(characterId)===ws)room.players.delete(characterId);notify(room)});
 });
-const delivery=setInterval(()=>{for(const room of rooms.values()){for(const e of room.pendingEvents.values())send(room.gm,{type:'event',room:room.id,characterId:e.characterId,event:e});for(const cmd of room.pending.values())send(room.players.get(cmd.characterId),cmd);}},1500);delivery.unref();
+const delivery=setInterval(()=>{for(const room of rooms.values()){for(const e of room.pendingEvents.values())if(e.type!=='spell:intent'||room.gm?.spellIntents)send(room.gm,{type:'event',room:room.id,characterId:e.characterId,event:e});for(const cmd of room.pending.values())send(room.players.get(cmd.characterId),cmd);}},1500);delivery.unref();
 const pulse=setInterval(()=>{for(const ws of wss.clients){if(ws.readyState!==WebSocket.OPEN)continue;if(ws.isAlive===false){ws.terminate();continue}ws.isAlive=false;ws.ping()}},30000);pulse.unref();
 server.listen(port,()=>console.log(`RPG Connect écoute sur ${server.address().port}`));
 export {server,wss,rooms};

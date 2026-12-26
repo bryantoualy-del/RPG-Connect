@@ -174,3 +174,17 @@ test('Une déclaration Table Libre est filtrée et remise une seule fois au MJ c
   assert.equal(count,1);
  }finally{gm.close();player.close();}
 });
+
+test('Les attaques distinctes et les effets automatiques ont un schéma borné', async () => {
+ const {normalizeSpellIntent}=await import('./rpg-spell-intent.js');
+ const base={version:1,combatId:'fight-1',level:2,spell:'Sort',notes:'Potentiels'};
+ const attack={id:'ray-1',natural:20,total:27,critical:true,damage:16,damageType:'feu',slots:[1]};
+ const result=normalizeSpellIntent({...base,kind:'attack',attacks:[attack,{...attack,id:'ray-2'}]});
+ assert.deepEqual(result.attacks.map(entry=>entry.id),['ray-1','ray-2']);
+ assert.equal(result.attacks[0].slots,undefined);
+ assert.throws(()=>normalizeSpellIntent({...base,kind:'attack',attacks:[attack,attack]}));
+ assert.throws(()=>normalizeSpellIntent({...base,kind:'attack',attacks:[{...attack,natural:21}]}));
+ assert.deepEqual(normalizeSpellIntent({...base,kind:'automatic',effect:'heal',amount:12,slots:[1]}),
+  {...base,kind:'automatic',effect:'heal',amount:12});
+ assert.throws(()=>normalizeSpellIntent({...base,kind:'automatic',effect:'damage',amount:12}));
+});
