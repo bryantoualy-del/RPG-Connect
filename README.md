@@ -56,3 +56,7 @@ Le fichier `manifest.json` documente toutes les clés disponibles.
 ## Rufus
 
 Voir [RUFUS-PROTOCOL.md](RUFUS-PROTOCOL.md) : effets structurés, révisions de jets sur le même identifiant et informations contrôlées par Encounter. Le transport générique existant suffit ; aucun canal ni PV ennemi supplémentaire.
+
+## Material Design Library
+
+Voir [le standard MDL V1.0](docs/MATERIAL_DESIGN_LIBRARY_V1.0.md) et [le manifeste des fonds V1.0.0](assets/materials/v1.0.0/manifest.json) : quatre textures approuvées, masters PNG et WebP épinglés pour les Companions.
