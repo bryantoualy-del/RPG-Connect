@@ -325,3 +325,8 @@ Recette obligatoire [QA_CHECKLIST](QA_CHECKLIST.md) MRC-05 ; règles et autorit�
 ## Amendement V1.2 — Spell Resolution & Combat Flow
 
 Appliquer SR-01 et SR-05. Une action principale, une séquence FX puis une carte, avec des résultats Échec/Réussite informatifs. Préserver la DA et la lisibilité à 1180 × 820. Voir le [standard V1.2](SPELL_RESOLUTION_V1.2.md).
+
+
+## Design System V1.0 — DS-CAR
+
+Appliquer le [composant Caractéristiques, maquette A](DESIGN_SYSTEM_CHARACTERISTICS_V1.0.md) aux nouveaux Companions et aux migrations autorisées. Rufus est le pilote ; conserver les DA et règles individuelles.
