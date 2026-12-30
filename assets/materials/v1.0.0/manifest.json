@@ -1,0 +1,149 @@
+{
+  "name": "RPG Connect Material Library",
+  "version": "1.0.0",
+  "status": "approved-background-assets; integration pending",
+  "entries": [
+    {
+      "id": "forged-iron",
+      "companion": "Brackmard",
+      "label": "Forged Iron",
+      "material_fr": "Fer noir martelé",
+      "role": "background",
+      "status": "approved-texture",
+      "approved_at": "2026-12-30",
+      "provenance": "AI-generated recreation from user-approved texture screenshot; not the source photograph.",
+      "palette_reference": [
+        "#141312",
+        "#262321",
+        "#423630",
+        "#86503A",
+        "#B49B7D"
+      ],
+      "palette_status": "indicative; applied palette not approved by this manifest",
+      "integration_scope": "background-only",
+      "tiling_verified": false,
+      "master": {
+        "path": "masters/forged-iron.png",
+        "sha256": "b5da9b893a053248aadefc15f9a7328267825e65145b26b61fe0e0d7cbcb7fe2",
+        "bytes": 3150434,
+        "width": 1536,
+        "height": 1024
+      },
+      "webp": {
+        "path": "webp/forged-iron.webp",
+        "sha256": "482b7ec39d391ccb9e04f89c56b83da8a167eaa2dce527023ccb529afe6414e9",
+        "bytes": 518772,
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "id": "arcane-obsidian",
+      "companion": "Samoth",
+      "label": "Arcane Obsidian",
+      "material_fr": "Obsidienne noire veinée de bleu",
+      "role": "background",
+      "status": "approved-texture",
+      "approved_at": "2026-12-30",
+      "provenance": "AI-generated recreation from user-approved texture screenshot; not the source photograph.",
+      "palette_reference": [
+        "#090E16",
+        "#141F2C",
+        "#293D50",
+        "#79BDD8",
+        "#C4D8E5"
+      ],
+      "palette_status": "indicative; applied palette not approved by this manifest",
+      "integration_scope": "material-kit-review",
+      "tiling_verified": false,
+      "master": {
+        "path": "masters/arcane-obsidian.png",
+        "sha256": "c9fd962160ffc7db23ba8aff0a9de33d4a6dba1264fa243cf89424e850ab6e93",
+        "bytes": 1719174,
+        "width": 1536,
+        "height": 1024
+      },
+      "webp": {
+        "path": "webp/arcane-obsidian.webp",
+        "sha256": "083b7f0856211ad87e48481ac9146596cf1ea41eab40fa77081fa1b6837f32d3",
+        "bytes": 65670,
+        "width": 1536,
+        "height": 1024
+      }
+    },
+    {
+      "id": "shadow-steel",
+      "companion": "Rufus",
+      "label": "Shadow Steel",
+      "material_fr": "Cuir noir mat à grain fin",
+      "role": "background",
+      "status": "approved-texture",
+      "approved_at": "2026-12-30",
+      "provenance": "AI-generated recreation from user-approved texture screenshot; not the source photograph.",
+      "palette_reference": [
+        "#0D0D12",
+        "#1C1B24",
+        "#34313F",
+        "#8062AC",
+        "#BDB6C9"
+      ],
+      "palette_status": "indicative; applied palette not approved by this manifest",
+      "integration_scope": "background-only",
+      "tiling_verified": false,
+      "master": {
+        "path": "masters/shadow-steel.png",
+        "sha256": "2cb31310f2a679b2fa2cc041d695e6c2d0fc305569caff8f5e371991618c0299",
+        "bytes": 2716753,
+        "width": 1254,
+        "height": 1254
+      },
+      "webp": {
+        "path": "webp/shadow-steel.webp",
+        "sha256": "e99ae5379841cc441afc313ff96fc0e85217e1dad19db6581e1e50a6991dd2e5",
+        "bytes": 334784,
+        "width": 1254,
+        "height": 1254
+      }
+    },
+    {
+      "id": "crimson-ember",
+      "companion": "Zéphyr",
+      "label": "Crimson Ember",
+      "material_fr": "Satin noir aux reflets bordeaux",
+      "role": "background",
+      "status": "approved-texture",
+      "approved_at": "2026-12-30",
+      "provenance": "AI-generated recreation from user-approved texture screenshot; not the source photograph.",
+      "palette_reference": [
+        "#100C0D",
+        "#281216",
+        "#641F26",
+        "#B74124",
+        "#E68A3C"
+      ],
+      "palette_status": "indicative; applied palette not approved by this manifest",
+      "integration_scope": "background-only",
+      "tiling_verified": false,
+      "master": {
+        "path": "masters/crimson-ember.png",
+        "sha256": "aaf0ae3b35ccfd5dc9d0d2000e7a04894090943ced0ca44ba4cf27fa0c722ef2",
+        "bytes": 2159240,
+        "width": 1536,
+        "height": 1024
+      },
+      "webp": {
+        "path": "webp/crimson-ember.webp",
+        "sha256": "2291bad8f5be5d75197de1e932d5f548b7a56ddd9bf081096733ea5bdff16175",
+        "bytes": 133872,
+        "width": 1536,
+        "height": 1024
+      }
+    }
+  ],
+  "rules": {
+    "runtime": "Pin version and copy local WebP; no remote dependency.",
+    "master": "Keep PNG bytes unchanged.",
+    "semantic_colors": "Do not change common action/bonus/reaction/status or rules.",
+    "validation": "Test contrast, texture intensity, crop/repeat and Safari iPad landscape 1180x820 before integration."
+  }
+}
