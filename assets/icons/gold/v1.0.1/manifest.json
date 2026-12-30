@@ -1,0 +1,234 @@
+{
+  "name": "RPG Connect Gold",
+  "version": "1.0.1",
+  "status": "approved graphical selection, pending application validation",
+  "entries": [
+    {
+      "id": "characteristics.strength",
+      "label_fr": "Force",
+      "selection": "original",
+      "master": "masters/characteristics/strength.png",
+      "webp": "webp/characteristics/strength.webp",
+      "sha256": "2e20ead1b8a4a647ad8f6e1b87d50b32d47e20ec40d7e7edfc5c353fe5f12059"
+    },
+    {
+      "id": "characteristics.dexterity",
+      "label_fr": "Dextérité",
+      "selection": "A",
+      "master": "masters/characteristics/dexterity.png",
+      "webp": "webp/characteristics/dexterity.webp",
+      "sha256": "0f2f25cedabc7c3463f347ee298dfac9a0b9c402722038efebd96ab27aa80ab9"
+    },
+    {
+      "id": "characteristics.constitution",
+      "label_fr": "Constitution",
+      "selection": "A",
+      "master": "masters/characteristics/constitution.png",
+      "webp": "webp/characteristics/constitution.webp",
+      "sha256": "9e56ed5ac72652aa55108d1f9c1a0fabaec1cc189db483db5102947592eac34d"
+    },
+    {
+      "id": "characteristics.intelligence",
+      "label_fr": "Intelligence",
+      "selection": "original",
+      "master": "masters/characteristics/intelligence.png",
+      "webp": "webp/characteristics/intelligence.webp",
+      "sha256": "a8cb7a45adcace3623485b4505c8d72d9e3a4a191c9ebd8051ea98b343253128"
+    },
+    {
+      "id": "characteristics.wisdom",
+      "label_fr": "Sagesse",
+      "selection": "A",
+      "master": "masters/characteristics/wisdom.png",
+      "webp": "webp/characteristics/wisdom.webp",
+      "sha256": "e563632ee43577a5bb87300462d982f9419536b91e74965c48b5ee1d3fce4f85"
+    },
+    {
+      "id": "characteristics.charisma",
+      "label_fr": "Charisme",
+      "selection": "A",
+      "master": "masters/characteristics/charisma.png",
+      "webp": "webp/characteristics/charisma.webp",
+      "sha256": "68f768c0e5fd9b2b458570d6d664c83448af216881f22da83e3d9bc8f7e1cde7"
+    },
+    {
+      "id": "statistics.hp",
+      "label_fr": "Points de vie",
+      "selection": "B",
+      "master": "masters/statistics/hp.png",
+      "webp": "webp/statistics/hp.webp",
+      "sha256": "e4cae5f1fb22ca3abf2f356b95acbcfb660f7a11e330423d13b1bf264f54ac34"
+    },
+    {
+      "id": "statistics.armor-class",
+      "label_fr": "Classe d’armure",
+      "selection": "B",
+      "master": "masters/statistics/armor-class.png",
+      "webp": "webp/statistics/armor-class.webp",
+      "sha256": "7f3a08a90acd2229385effaef1c95265e45484b1c7df01fedea70e0e65f5b19f"
+    },
+    {
+      "id": "statistics.initiative",
+      "label_fr": "Initiative",
+      "selection": "B",
+      "master": "masters/statistics/initiative.png",
+      "webp": "webp/statistics/initiative.webp",
+      "sha256": "f74bd0111801fbbb2c4f3ce956dcb53f080e571a81b9b947f944385a8ac4334b"
+    },
+    {
+      "id": "statistics.speed",
+      "label_fr": "Vitesse",
+      "selection": "A",
+      "master": "masters/statistics/speed.png",
+      "webp": "webp/statistics/speed.webp",
+      "sha256": "ed29c024a5977cd3fb104fc744e54e39a84fabb2e334c7159b70e3c1935f0694"
+    },
+    {
+      "id": "statistics.proficiency",
+      "label_fr": "Maîtrise",
+      "selection": "A",
+      "master": "masters/statistics/proficiency.png",
+      "webp": "webp/statistics/proficiency.webp",
+      "sha256": "bae7f73b55b760a9b77b2557ba838f5cc4180bc5e42a9909c3b58c4b17a44ebe"
+    },
+    {
+      "id": "statistics.spell-save-dc",
+      "label_fr": "DD des sorts",
+      "selection": "A",
+      "master": "masters/statistics/spell-save-dc.png",
+      "webp": "webp/statistics/spell-save-dc.webp",
+      "sha256": "ce204875d2af216407dbb717aec2dd8d3283ba15b4b5dad2653dde0d87960e9a"
+    },
+    {
+      "id": "statistics.hit-dice",
+      "label_fr": "Dés de vie",
+      "selection": "A",
+      "master": "masters/statistics/hit-dice.png",
+      "webp": "webp/statistics/hit-dice.webp",
+      "sha256": "480171f7978252ed794d462ecd6e3f36b8659a1e1ac0df45e2d73db2679e8000"
+    },
+    {
+      "id": "actions.attack",
+      "label_fr": "Attaquer",
+      "selection": "B",
+      "master": "masters/actions/attack.png",
+      "webp": "webp/actions/attack.webp",
+      "sha256": "e37e77bbf33527e1f446295ef199a4bbdf0651737dd1c571fca47a784c7cb2b7"
+    },
+    {
+      "id": "actions.dash",
+      "label_fr": "Foncer",
+      "selection": "B",
+      "master": "masters/actions/dash.png",
+      "webp": "webp/actions/dash.webp",
+      "sha256": "139240a450865a3ddc6fafe2ba3b94fb4a3ef3e49d9b5a4f0c60fadb61a358ba"
+    },
+    {
+      "id": "actions.dodge",
+      "label_fr": "Esquiver",
+      "selection": "B",
+      "master": "masters/actions/dodge.png",
+      "webp": "webp/actions/dodge.webp",
+      "sha256": "63d7e1e5938b8c0028b1027591cddbd1922115c117af92deddaffdae2218f85b"
+    },
+    {
+      "id": "actions.disengage",
+      "label_fr": "Se désengager",
+      "selection": "B",
+      "master": "masters/actions/disengage.png",
+      "webp": "webp/actions/disengage.webp",
+      "sha256": "0a2c2aefa1a35a96a3b0adeb30a0ea5cb0dad64f8274aa1a2fe9bd27a1ff9ee1"
+    },
+    {
+      "id": "actions.hide",
+      "label_fr": "Se cacher",
+      "selection": "B",
+      "master": "masters/actions/hide.png",
+      "webp": "webp/actions/hide.webp",
+      "sha256": "b2f92f65b459af5aa09a6d4a69cadb07ae77de70212d519001341111a68a0f6f"
+    },
+    {
+      "id": "actions.help",
+      "label_fr": "Aider",
+      "selection": "B",
+      "master": "masters/actions/help.png",
+      "webp": "webp/actions/help.webp",
+      "sha256": "974ebdcf8cec05edc6404bd367b50a0980a2cb321e5202f96e77a5b4c8df30a7"
+    },
+    {
+      "id": "actions.grapple",
+      "label_fr": "Agripper",
+      "selection": "B",
+      "master": "masters/actions/grapple.png",
+      "webp": "webp/actions/grapple.webp",
+      "sha256": "0190cd86a622fce63c864732711bfcab22d05a22d4356c3d26b3652d25b362d7"
+    },
+    {
+      "id": "actions.shove",
+      "label_fr": "Bousculer",
+      "selection": "B",
+      "master": "masters/actions/shove.png",
+      "webp": "webp/actions/shove.webp",
+      "sha256": "90cd65c40d684bddf1a0e66533222daad7a350509a0a7127c38ba4b08b58fbfd"
+    },
+    {
+      "id": "actions.ready",
+      "label_fr": "Préparer",
+      "selection": "B",
+      "master": "masters/actions/ready.png",
+      "webp": "webp/actions/ready.webp",
+      "sha256": "0fc48f0836633d2178f8423ba6ca66bf442041b456a2a164063d0b79abc9e062"
+    },
+    {
+      "id": "actions.short-rest",
+      "label_fr": "Repos court",
+      "selection": "B",
+      "master": "masters/actions/short-rest.png",
+      "webp": "webp/actions/short-rest.webp",
+      "sha256": "8603afa02f07afde3103ff41c067b3b72fb3505c6a7fd90873339783152f2b53"
+    },
+    {
+      "id": "actions.long-rest",
+      "label_fr": "Repos long",
+      "selection": "B",
+      "master": "masters/actions/long-rest.png",
+      "webp": "webp/actions/long-rest.webp",
+      "sha256": "1d85318b29fe1ee371ec2b6380b6673f9ca1c890a17c1c4e9645476836b7a24f"
+    },
+    {
+      "id": "actions.use-object",
+      "label_fr": "Utiliser un objet",
+      "selection": "B",
+      "master": "masters/actions/use-object.png",
+      "webp": "webp/actions/use-object.webp",
+      "sha256": "0ed8430235375db90e9b8e81dcc04a524dc42715cdbcf409f253f038385a922f"
+    },
+    {
+      "id": "actions.drink-potion",
+      "label_fr": "Boire une potion",
+      "selection": "A",
+      "master": "masters/actions/drink-potion.png",
+      "webp": "webp/actions/drink-potion.webp",
+      "sha256": "c7f267b3c09c600006f28c58b546b12e5d6f7d820d3f3be93a0b41e9f140b5fa"
+    },
+    {
+      "id": "actions.end-turn",
+      "label_fr": "Fin de tour",
+      "selection": "B",
+      "master": "masters/actions/end-turn.png",
+      "webp": "webp/actions/end-turn.webp",
+      "sha256": "970eeccb738a3f86d804c906e480e118ca57363150da03b0733b57ce7d63a709"
+    }
+  ],
+  "unchanged": [
+    "action-economy badges and colors",
+    "damage and condition icons",
+    "navigation, connection and commands",
+    "spell art",
+    "character-specific assets"
+  ],
+  "changes": [
+    "strength: bare fist",
+    "intelligence: anatomical top-view brain"
+  ]
+}
