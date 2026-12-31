@@ -158,6 +158,14 @@ L'iPad Air 5 donne la cible UX explicitement retenue, pas une affirmation de vie
 
 **CIBLE** : navigation stable (Combat, Grimoire si applicable, Social, Personnage/Inventaire, Groupe/état réseau, Journal selon besoin). Une attaque primaire doit être identifiable et déclenchable immédiatement. Préserver les raccourcis d'un personnage, garder les règles longues dans un accordéon ou une fiche. À côté du nom de la capacité : coût action/bonus/réaction, nombre de charges si limité, état jouable, raison si indisponible. Pas de badge ou panneau narratif qui évince les PV, actions ou cibles du viewport. Le joueur doit pouvoir utiliser son personnage en mode local sans panneau de connexion obligatoire.
 
+#### Navigation principale des Companions sur tablette paysage
+
+L’ordre de référence est celui de [Rufus](https://github.com/bryantoualy-del/Rufus/blob/b7d570e0c2a54f854e9cccb7a333f6e5c95afe98/index.html) : en-tête, barre de tour, navigation principale, puis contenu de la vue. La rangée principale se place immédiatement sous la barre de tour. Les indicateurs secondaires et les sous-onglets éventuels viennent ensuite. Une vue sans sous-onglets accède directement à son contenu.
+
+Les sous-onglets restent contextuels. Les accès propres au personnage, tels que Cor & pouvoirs ou Dragon, gardent leurs libellés, leur accès direct et leur comportement. Un changement de vue conserve l’état du combat. Le mode compact sur téléphone garde son adaptation de navigation.
+
+Recette tablette : vérifier l’ordre visuel et les transitions Combat, Social et Groupe à 1180 × 820, 1180 × 790 et 1180 × 760 dans Chromium et WebKit. Vérifier que la rangée ne masque ni le bouton d’attaque ni la commande principale d’incantation.
+
 ### UI-07 — Grimoire
 
 **OBS** Kobe `src/ui/spell-ui.js:spellbookPanel, filterSpells, handleBookControl, handleBookClick`, `src/ui/play-surface.css` : recherche/favoris/filtres, liste et détail en deux colonnes `minmax(0,1.22fr) minmax(0,1fr)`, gap 10px, liste `max-height:max(260px,calc(100dvh - 325px))`, overflow auto, fiche avec nom/niveau/incantation/portée/DD/concentration/slot ; favoris 44×44, icône de fiche 60×60. Sous 900px supprime portée de la ligne, sous 720px passe en une colonne. La position de scroll est conservée au re-render dans `app.js:render()`.
