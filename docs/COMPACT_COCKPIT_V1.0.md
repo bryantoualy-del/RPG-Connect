@@ -20,7 +20,7 @@ Validation du pilote : Kobe [#64](https://github.com/bryantoualy-del/Kobe/pull/6
 - Tap simple : résultat du d20 lancé directement, sans formulaire préalable. Appui long : Normal / Avantage / Désavantage pour ce jet ; prochain tap normal, effets de règles natifs conservés.
 - Aura active : inclure +4 dans le total et l'identifier en doré. Zéphyr garde son Aura propre intégrée une seule fois.
 - Bénédiction active : total d20 + modificateur + éventuelle Aura, marqué provisoire ; consigne de lancer physiquement le d4 et de l'ajouter. Pas de d4 automatique, ni de saisie obligatoire. Aucune réussite ou échec définitif tant que le total est provisoire.
-- Même rendu si WebGL ou animation indisponibles. Ne pas traiter 1/20 naturel comme verdict automatique aux JDS.
+- Même rendu si WebGL ou animation indisponibles ; si la bibliothèque 3D ne peut pas être chargée, résultat statique immédiat sans bloquer le tour. Ne pas traiter 1/20 naturel comme verdict automatique aux JDS.
 - Les demandes obligatoires d'Encounter, jets de concentration avec DD, pénalités, sauvegardes spécifiques et relances natives conservent leurs contrats et validations. Aucun total provisoire transmis comme résultat définitif.
 
 ## CC-04 — recette
@@ -29,11 +29,11 @@ Validation du pilote : Kobe [#64](https://github.com/bryantoualy-del/Kobe/pull/6
 
 ## Branches de généralisation
 
-- [Samoth #37](https://github.com/bryantoualy-del/Samoth/pull/37) — `e32b357e13725c002e9b5a9eceffcca1adf79035`
-- [Nans #35](https://github.com/bryantoualy-del/Nans/pull/35) — `5f513eea9db25ec9fb399059a8f919c3f6d02e0b`
-- [Zephyr #35](https://github.com/bryantoualy-del/Zephyr/pull/35) — `0e749eb32b0d766cb49d7f94c944f1e237a736a7`
-- [Brackmard #29](https://github.com/bryantoualy-del/Brackmard/pull/29) — `5983c72235bb6403c7eba023228eac284625cafa`
-- [Kentaro #29](https://github.com/bryantoualy-del/Kentaro/pull/29) — `5e0856096bcc9b0266c7e6a9410f76e2c666ec4b`
-- [Rufus #49](https://github.com/bryantoualy-del/Rufus/pull/49) — `cf2b70cd297e675edc01b9d2ba1256cfa93a88d0`
+- [Samoth #37](https://github.com/bryantoualy-del/Samoth/pull/37)
+- [Nans #35](https://github.com/bryantoualy-del/Nans/pull/35) ; correctif de robustesse [#36](https://github.com/bryantoualy-del/Nans/pull/36)
+- [Zephyr #35](https://github.com/bryantoualy-del/Zephyr/pull/35)
+- [Brackmard #29](https://github.com/bryantoualy-del/Brackmard/pull/29) ; correctif de robustesse [#30](https://github.com/bryantoualy-del/Brackmard/pull/30)
+- [Kentaro #29](https://github.com/bryantoualy-del/Kentaro/pull/29) ; correctif de robustesse [#30](https://github.com/bryantoualy-del/Kentaro/pull/30)
+- [Rufus #49](https://github.com/bryantoualy-del/Rufus/pull/49)
 
 Les modules locaux `compact-turn.js`, `compact-turn.css` et le rendu JDS du pilote sont adaptés aux moteurs natifs. Le test `e2e/compact-cockpit.mjs` constitue la recette commune initiale. Les branches et checks GitHub restent la source de vérité sur l'état de publication.
